@@ -41,15 +41,39 @@ async function main(){
   assert.equal(app.document.querySelectorAll('[data-course]').length,7);
   assert.equal(app.document.querySelectorAll('.answer').length,17);
   assert.match(app.document.getElementById('course-title').textContent,/Introduce VET/);
+  assert.equal(app.api.data.catalogue_id,'22e831fabd80');
+  assert.equal(new Set(app.api.data.sources.map(s=>s.thumbnail)).size,20);
+  function checkPortraits(selector,sourceFor){
+    for(const row of app.document.querySelectorAll(selector)){
+      const source=sourceFor(row),photo=row.querySelector('.educator-photo');
+      assert.ok(photo,'Missing portrait for '+source.teacher);
+      assert.equal(photo.getAttribute('src'),source.thumbnail);
+      assert.equal(photo.getAttribute('alt'),source.teacher);
+      assert.equal(photo.getAttribute('loading'),'lazy');
+    }
+  }
   for(const course of app.api.data.courses){
     app.click('[data-course="'+course.code+'"]');
     const count=app.api.data.answers.filter(a=>a.course===course.code&&a.kind==='take').length;
     assert.equal(app.document.querySelectorAll('.answer').length,count);
+    const sourceForAnswer=row=>app.api.data.sources.find(s=>s.id===app.api.data.answers.find(a=>a.id===row.dataset.answer).source_id);
+    checkPortraits('.answer',sourceForAnswer);
+    const portraitButton=app.document.querySelector('[data-portrait]');
+    app.click('[data-portrait="'+portraitButton.dataset.portrait+'"]');
+    const portraitSource=app.api.data.sources.find(s=>s.id===portraitButton.dataset.portrait);
+    assert.ok(app.document.getElementById('portrait-dialog').hasAttribute('open'));
+    assert.equal(app.document.getElementById('portrait-image').getAttribute('src'),portraitSource.thumbnail);
+    assert.equal(app.document.getElementById('portrait-title').textContent,portraitSource.teacher);
+    assert.ok(app.document.getElementById('portrait-caption').textContent.includes(portraitSource.thumbnail_source));
+    app.click('#portrait-dialog [data-close-dialog]');
+    assert.ok(!app.document.getElementById('portrait-dialog').hasAttribute('open'));
     assert.equal(app.document.getElementById('word-guide').getAttribute('href'),course.word_file);
     app.click('[data-view="current"]');
     assert.equal(app.document.querySelectorAll('.answer').length,app.api.data.answers.filter(a=>a.course===course.code&&a.kind==='current').length);
+    checkPortraits('.answer',sourceForAnswer);
     app.click('[data-view="recordings"]');
     assert.equal(app.document.querySelectorAll('.recording').length,app.api.data.sources.filter(s=>s.course===course.code).length);
+    checkPortraits('.recording',row=>app.api.data.sources.find(s=>'recording-'+s.id===row.id));
     app.click('[data-view="takes"]');
   }
   app.click('[data-course="FAC"]');
@@ -63,7 +87,7 @@ async function main(){
   assert.equal(app.api.exportData().choices.length,1);
   assert.ok(app.api.exportCSV().includes("'=FORMULA"));
   app.api.renderResults();
-  assert.equal(app.document.querySelectorAll('img').length,0);
+  assert.equal(app.document.querySelectorAll('img[src="x"],img[onerror]').length,0);
   assert.match(app.document.querySelector('[data-notes="'+id+'"]').textContent,/img src=x/);
   assert.equal(app.api.state.choices[id].notes,note.value);
   app.click('[data-listen="'+id+'"]');
@@ -130,7 +154,7 @@ async function main(){
   dashboard.api.setChoice(sharedId,{decision:'leave-out'});assert.equal(dashboard.api.state.choices[sharedId].decision,'maybe');
   assert.ok(dashboard.document.querySelector('[data-choice]').disabled);
   // Source and Word links resolve without requesting external resources.
-  for(const s of app.api.data.sources){assert.ok(fs.existsSync(path.join(root,s.audio)));}
+  for(const s of app.api.data.sources){assert.ok(fs.existsSync(path.join(root,s.audio)));assert.ok(fs.existsSync(path.join(root,s.thumbnail)));assert.ok(fs.existsSync(path.join(root,'dist',s.thumbnail)));}
   for(const c of app.api.data.courses){assert.ok(fs.existsSync(path.join(root,c.word_file)));}
   console.log('PASS: seven courses, 21 question groups, '+app.api.data.answers.filter(a=>a.kind==='take').length+' takes, 37 excerpts, 41 recording transcripts, decisions, notes, filtering, persistence, storage failure, audio selection, custom passages, import validation, deep links and safe exports.');
   process.exit(0);

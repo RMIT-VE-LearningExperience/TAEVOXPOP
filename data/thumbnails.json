@@ -1,0 +1,222 @@
+[
+  {
+    "teacher": "Adam David",
+    "path": "Thumbnails/educator-adam-david.jpg",
+    "width": 480,
+    "height": 360,
+    "source_id": "Re3a39b37f379",
+    "source_file": "Videos/Adam/03-12-2026_10-16-19_A.MOV",
+    "source_time": 185.08,
+    "selection_id": "S02",
+    "sha256": "0d3385deb5ecdf8dcdffe872bc38ebcfaedf2c0e1a3a719c2a7a6de15701182c"
+  },
+  {
+    "teacher": "Allan Ivan Thomas",
+    "path": "Thumbnails/educator-allan-ivan-thomas.jpg",
+    "width": 480,
+    "height": 360,
+    "source_id": "Rd2652ed34b07",
+    "source_file": "Videos/Allan/08-12-2026_13-11-28_A.MOV",
+    "source_time": 34.82,
+    "selection_id": "S24",
+    "sha256": "dd8290af7303d6d3efcae0b05af11c94ae79c93f07bf98da18d35f3e65f40779"
+  },
+  {
+    "teacher": "Andy Barimah",
+    "path": "Thumbnails/educator-andy-barimah.jpg",
+    "width": 480,
+    "height": 360,
+    "source_id": "R5aba00da8076",
+    "source_file": "Videos/Andy Barimah/Andy Barimah.mov",
+    "source_time": 319.56,
+    "selection_id": "S33",
+    "sha256": "bb9ec924b7faac7f7a2c91c6cb288652a266052915ee20fe0f5c3151baee3a38"
+  },
+  {
+    "teacher": "Angela Marks Boulton",
+    "path": "Thumbnails/educator-angela-marks-boulton.jpg",
+    "width": 480,
+    "height": 360,
+    "source_id": "R6b7a274a059b",
+    "source_file": "Videos/Angela/Angela marks.mov",
+    "source_time": 193.64,
+    "selection_id": "S19",
+    "sha256": "f726f9a5f533435c717f257c38a925258f7d32a24096a31cb815dd949c9f219c"
+  },
+  {
+    "teacher": "Ben Eddie",
+    "path": "Thumbnails/educator-ben-eddie.jpg",
+    "width": 480,
+    "height": 360,
+    "source_id": "R1a8a0f416c42",
+    "source_file": "Videos/Ben/08-12-2026_14-53-45_A.MOV",
+    "source_time": 14.52,
+    "selection_id": "S07",
+    "sha256": "ba8b74cd9913ed30566d4e68839fd8e7b895e59c264cb402dffab0b5e6c32284"
+  },
+  {
+    "teacher": "Bianca Alivizatos",
+    "path": "Thumbnails/educator-bianca-alivizatos.jpg",
+    "width": 480,
+    "height": 360,
+    "source_id": "Rb102769519b6",
+    "source_file": "Videos/Bianca Alivizatos/08-12-2026_09-49-59_A.MOV",
+    "source_time": 208.38,
+    "selection_id": "S09",
+    "sha256": "7b872db15e4177ded287b01cfe2c78bb61df2a8ebb951a94523a02f1de9d12ac"
+  },
+  {
+    "teacher": "David Noordhoff",
+    "path": "Thumbnails/educator-david-noordhoff.jpg",
+    "width": 480,
+    "height": 360,
+    "source_id": "Rb1f085f16557",
+    "source_file": "Videos/David/David Noordhoff - 02-12-2026_13-34-11_A.MOV",
+    "source_time": 34.76,
+    "selection_id": "S23",
+    "sha256": "fb14f4eb525d8eb0a3239d7584aad03f49501b86321940dbe05ddac36dc8313e"
+  },
+  {
+    "teacher": "Helen Rushby",
+    "path": "Thumbnails/educator-helen-rushby.jpg",
+    "width": 480,
+    "height": 360,
+    "source_id": "Rf7cf5c8c6209",
+    "source_file": "Videos/Helen/Helen Rushby - 02-12-2026_09-44-52_A.MOV",
+    "source_time": 98.56,
+    "selection_id": "S01",
+    "sha256": "1800060a209ecb045bd6fa6262d21768ccc8ccfee78584c52578217fad490c89"
+  },
+  {
+    "teacher": "Jordan Neale",
+    "path": "Thumbnails/educator-jordan-neale.jpg",
+    "width": 480,
+    "height": 360,
+    "source_id": "R1de22a8a085a",
+    "source_file": "Videos/Jordan/Jordan Neale - 02-12-2026_11-16-59_A.MOV",
+    "source_time": 123.12,
+    "selection_id": "S17",
+    "sha256": "510dcfae1b15663359eb9b812089885e44d21f2713e17905dd164c124f1c3ba7"
+  },
+  {
+    "teacher": "Malcolm Thomas",
+    "path": "Thumbnails/educator-malcolm-thomas.jpg",
+    "width": 480,
+    "height": 360,
+    "source_id": "R856a89f48f09",
+    "source_file": "Videos/Malcom/Malcom07-12-2026_11-16-24_A_2.mov",
+    "source_time": 271.16,
+    "selection_id": "S21",
+    "sha256": "25ad9207e1005ad80a29efdc602eb703ee4c6fe6bdb0253d65b98e0160ed9fcb"
+  },
+  {
+    "teacher": "Marina Garbuio",
+    "path": "Thumbnails/educator-marina-garbuio.jpg",
+    "width": 480,
+    "height": 360,
+    "source_id": "R904b093dee93",
+    "source_file": "Videos/Marina/03-12-2026_11-06-52_A.MOV",
+    "source_time": 630.44,
+    "selection_id": "S13",
+    "sha256": "24e0a543bbe0ff62e0ebfaefc79a9270a6718d308771849e750da48583fcf239"
+  },
+  {
+    "teacher": "Martin Reftel",
+    "path": "Thumbnails/educator-martin-reftel.jpg",
+    "width": 480,
+    "height": 360,
+    "source_id": "R5db9b6564603",
+    "source_file": "Videos/Martin/08-12-2026_11-06-14_A.MOV",
+    "source_time": 121.68,
+    "selection_id": "S04",
+    "sha256": "3e62649a9e07992454d2f0a0bae89e29559afc1e3195605c686f1483cd9c6876"
+  },
+  {
+    "teacher": "Mick Kay",
+    "path": "Thumbnails/educator-mick-kay.jpg",
+    "width": 480,
+    "height": 360,
+    "source_id": "Rb54271ddc083",
+    "source_file": "Videos/Mick Kay/25-11-2026_09-34-43_A.MOV",
+    "source_time": 235.18,
+    "selection_id": "S12",
+    "sha256": "f518755d5d2f045c407a872a696ad55dc6211a42ee68413cc2aa5eb3b3058d92"
+  },
+  {
+    "teacher": "Nat Bates",
+    "path": "Thumbnails/educator-nat-bates.jpg",
+    "width": 480,
+    "height": 360,
+    "source_id": "R9b3ef20526a9",
+    "source_file": "Videos/Nat/08-12-2026_14-09-50_A.MOV",
+    "source_time": 20.6,
+    "selection_id": "S05",
+    "sha256": "106b79836f2215fa6b2eec7cd79990368cfe0910b146467f5e4e0bada3ca9bd6"
+  },
+  {
+    "teacher": "Ned Jobson",
+    "path": "Thumbnails/educator-ned-jobson.jpg",
+    "width": 480,
+    "height": 360,
+    "source_id": "R3dc673cee7ec",
+    "source_file": "Videos/Ned Jobson/Ned jobson.mov",
+    "source_time": 537.72,
+    "selection_id": "S27",
+    "sha256": "9fddd14a75783025d186860262f75fae9dec459c56d2a61e475bb35041f9bb1b"
+  },
+  {
+    "teacher": "Noor Sateh",
+    "path": "Thumbnails/educator-noor-sateh.jpg",
+    "width": 480,
+    "height": 360,
+    "source_id": "R6d88202b61ac",
+    "source_file": "Videos/Noor/Noor07-12-2026_11-16-24_A_1.mov",
+    "source_time": 34.88,
+    "selection_id": "S06",
+    "sha256": "c541cb2ffb6fff4ab463675ea3b81ec68a13062bc56aa4f4d3476744a1a96878"
+  },
+  {
+    "teacher": "Philip Pederson",
+    "path": "Thumbnails/educator-philip-pederson.jpg",
+    "width": 480,
+    "height": 360,
+    "source_id": "R6b989cebbe6d",
+    "source_file": "Videos/Phil Pederson/Phillip Pederson.mov",
+    "source_time": 336.02,
+    "selection_id": "S25",
+    "sha256": "b8acf397769b2e66ad9e5ba717e468f24c7067a87e42c765756aa39a80a2ff2c"
+  },
+  {
+    "teacher": "Shamini Salvanathan",
+    "path": "Thumbnails/educator-shamini-salvanathan.jpg",
+    "width": 480,
+    "height": 360,
+    "source_id": "R83b100100077",
+    "source_file": "Videos/Shamini/Shamini.mov",
+    "source_time": 44.86,
+    "selection_id": "S35",
+    "sha256": "3d3fc3a3830a2c01566392823099e20d39ddf91fe5847d2e96790c47da32a417"
+  },
+  {
+    "teacher": "Vivi Hiew",
+    "path": "Thumbnails/educator-vivi-hiew.jpg",
+    "width": 480,
+    "height": 360,
+    "source_id": "R4e9075e2d933",
+    "source_file": "Videos/Vivi Hiew/VIvi Hiew.mov",
+    "source_time": 714.16,
+    "selection_id": "S28",
+    "sha256": "3b56cd837cee5a70137ba72ff12f2a4d458698db53750d9be81c83e0772ba90a"
+  },
+  {
+    "teacher": "Vivian Cao",
+    "path": "Thumbnails/educator-vivian-cao.jpg",
+    "width": 480,
+    "height": 360,
+    "source_id": "R2c738f24530f",
+    "source_file": "Videos/Vivian/Vivian Cao - 01-12-2026_11-13-08_A.MOV",
+    "source_time": 319.94,
+    "selection_id": "S31",
+    "sha256": "f625b311565677f0e097c07518f44b617dc8e34adb2911e44bb0167ac2a5a576"
+  }
+]

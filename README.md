@@ -16,7 +16,7 @@ The first browser that starts a reviewer link becomes its writer. Other browsers
 
 ## Included
 
-- Seven courses and 21 questions; all 20 educators.
+- Seven courses and 21 questions; all 20 educators, with matching portrait thumbnails beside takes, excerpts and recordings. Click an answer portrait to enlarge it.
 - 113 draft navigation takes and 37 source excerpts used in the v005 snapshot.
 - Complete transcripts and 41 browser-compatible MP3 source previews. An identical duplicate is listed once.
 - Seven editable Word guides in `Documents`, with matching take IDs.
@@ -28,7 +28,7 @@ The owner explicitly approved publishing the reviewer, transcripts, audio and Wo
 
 ## Run locally
 
-Open `index.html` directly for local/offline review, keeping `Review_Media`, `Transcripts` and `Documents` alongside it. Shared saving requires internet access. System fonts are used; Museo is not required for the app.
+Open `index.html` directly for local/offline review, keeping `Review_Media`, `Transcripts`, `Documents` and `Thumbnails` alongside it. Shared saving requires internet access. System fonts are used; Museo is not required for the app.
 
 For development, use **Node 24.12 or later**:
 
@@ -60,3 +60,5 @@ firebase deploy --only auth,firestore,hosting --project taevoxpop-rmit
 `src` contains the interface, playback controls and shared-save adapter. `data` contains the catalogue snapshot and public Firebase configuration. `scripts/build.mjs` bundles the client into `index.html` and verifies every local media/document link. `TAE_Review.html` preserves links from the existing Word guides. `package-lock.json` pins build and test dependencies. Keep response JSON/CSV files outside source control unless the reviewer has approved publishing them.
 
 On an RMIT-managed Mac, leave desktop applications and signed-in browser control to the user. Use ordinary file processing, DOM tests and HTTP/SDK tests; do not use desktop automation.
+
+Portraits are real 480 × 360 frames from the source videos, matched using the confirmed teacher catalogue. One representative portrait per educator is reused across their recordings. `data/thumbnails.json` records the source and timestamp; `scripts/prepare-thumbnails.py` can regenerate these assets when supplied with the original media root and framing measurements. Thumbnail metadata does not alter answer IDs or existing review decisions.

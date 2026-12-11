@@ -137,10 +137,22 @@
       '<label class="choice '+(review.decision===d?'active':'')+'"><input type="radio" name="decision-'+a.id+'" value="'+d+'" data-choice="'+a.id+'"'+(review.decision===d?' checked':'')+'>'+LABELS[d]+'</label>').join('')+
       '</div><button type="button" class="reset" data-reset="'+a.id+'">Clear choice</button></fieldset><label>Notes<textarea rows="3" maxlength="5000" data-notes="'+a.id+'" placeholder="Preferred words, trims or comments…">'+escapeHTML(review.notes)+'</textarea></label></div>';
   }
+  function portraitHTML(s, enlarge=true) {
+    if(!s?.thumbnail)return '';
+    const img='<img class="educator-photo" src="'+escapeHTML(s.thumbnail)+'" alt="'+escapeHTML(s.teacher)+'" width="480" height="360" loading="lazy" decoding="async">';
+    return enlarge?'<button type="button" class="portrait-button" data-portrait="'+escapeHTML(s.id)+'" aria-label="View larger photo of '+escapeHTML(s.teacher)+'">'+img+'</button>':img;
+  }
+  function openPortrait(id) {
+    const s=sources.get(id);if(!s?.thumbnail)return;
+    $('portrait-title').textContent=s.teacher;
+    $('portrait-image').src=s.thumbnail;$('portrait-image').alt=s.teacher;
+    $('portrait-caption').textContent='Representative frame from '+s.thumbnail_source+' · '+clock(s.thumbnail_time,true);
+    showDialog('portrait-dialog');
+  }
   function answerHTML(a) {
     const s=sources.get(a.source_id);
     const badge=a.kind==='current'?'Used in v005 · '+a.id : a.kind==='custom'?'Your added passage' : a.current_selects.length?'Includes v005 '+a.current_selects.join(', '):'';
-    return '<article class="answer" id="answer-'+a.id+'" data-answer="'+a.id+'"><div class="answer-meta"><h3>'+escapeHTML(a.teacher)+'</h3><div class="answer-id">'+escapeHTML(a.id)+'</div><div class="time-range">'+clock(a.source_in,true)+' – '+clock(a.source_out,true)+'<br>'+clock(a.source_out-a.source_in)+' source audio</div><button type="button" class="listen" data-listen="'+a.id+'">▶ Listen</button><span class="source-name">'+escapeHTML(s.file_name)+'</span></div><div class="answer-copy">'+
+    return '<article class="answer" id="answer-'+a.id+'" data-answer="'+a.id+'"><div class="answer-meta">'+portraitHTML(s)+'<div class="educator-details"><h3>'+escapeHTML(a.teacher)+'</h3><div class="answer-id">'+escapeHTML(a.id)+'</div><div class="time-range">'+clock(a.source_in,true)+' – '+clock(a.source_out,true)+'<br>'+clock(a.source_out-a.source_in)+' source audio</div><button type="button" class="listen" data-listen="'+a.id+'">▶ Listen</button><span class="source-name">'+escapeHTML(s.file_name)+'</span></div></div><div class="answer-copy">'+
       (badge?'<span class="badge">'+escapeHTML(badge)+'</span>':'')+
       '<p id="copy-'+a.id+'" class="'+(expandedAnswers.has(a.id)?'':'clamped')+'">'+escapeHTML(a.text)+'</p><button type="button" class="expand" data-expand="'+a.id+'" aria-expanded="'+expandedAnswers.has(a.id)+'" aria-controls="copy-'+a.id+'">'+(expandedAnswers.has(a.id)?'Show less':'Read full '+(a.kind==='current'?'excerpt':'take'))+'</button>'+
       (a.flags?.length?'<p class="quality">'+escapeHTML(a.flags.join(' '))+'</p>':'')+
@@ -149,7 +161,7 @@
   function recordingHTML(s) {
     const query=state.search.trim().toLowerCase();
     const lines=s.segments.filter(p=>!query || (p.text+' '+s.teacher+' '+s.file_name).toLowerCase().includes(query));
-    return '<details class="recording" id="recording-'+s.id+'"><summary><div><strong>'+escapeHTML(s.teacher)+'</strong><span>'+escapeHTML(s.file_name)+' · '+clock(s.duration)+'</span></div></summary><div class="recording-content"><div class="recording-actions"><button type="button" class="secondary" data-source-play="'+s.id+'">Listen from start</button><button type="button" class="quiet" data-add-passage="'+s.id+'">Add a passage to review</button>'+(s.original?'<a class="text-link" href="'+encodeURI(s.original)+'" target="_blank" rel="noopener">Open original video ↗</a>':'')+'<a class="text-link" href="'+encodeURI(s.transcript)+'" target="_blank" rel="noopener">Text transcript ↗</a></div>'+lines.map(p=>'<div class="transcript-line"><button type="button" data-segment-source="'+s.id+'" data-start="'+p.start+'" data-end="'+p.end+'" aria-label="Listen from '+clock(p.start)+'">'+clock(p.start)+'</button><p>'+escapeHTML(p.text)+'</p>'+(p.flags.length?'<p class="quality">'+escapeHTML(p.flags.join(' '))+'</p>':'')+'</div>').join('')+'</div></details>';
+    return '<details class="recording" id="recording-'+s.id+'"><summary><div class="recording-identity">'+portraitHTML(s,false)+'<div><strong>'+escapeHTML(s.teacher)+'</strong><span>'+escapeHTML(s.file_name)+' · '+clock(s.duration)+'</span></div></div></summary><div class="recording-content"><div class="recording-actions"><button type="button" class="secondary" data-source-play="'+s.id+'">Listen from start</button><button type="button" class="quiet" data-add-passage="'+s.id+'">Add a passage to review</button>'+(s.original?'<a class="text-link" href="'+encodeURI(s.original)+'" target="_blank" rel="noopener">Open original video ↗</a>':'')+'<a class="text-link" href="'+encodeURI(s.transcript)+'" target="_blank" rel="noopener">Text transcript ↗</a></div>'+lines.map(p=>'<div class="transcript-line"><button type="button" data-segment-source="'+s.id+'" data-start="'+p.start+'" data-end="'+p.end+'" aria-label="Listen from '+clock(p.start)+'">'+clock(p.start)+'</button><p>'+escapeHTML(p.text)+'</p>'+(p.flags.length?'<p class="quality">'+escapeHTML(p.flags.join(' '))+'</p>':'')+'</div>').join('')+'</div></details>';
   }
   function renderResults() {
     const course=data.courses.find(c=>c.code===state.course);
@@ -243,6 +255,7 @@
     if(b.dataset.sourcePlay)playSource(b.dataset.sourcePlay,0,sources.get(b.dataset.sourcePlay).duration);
     if(b.dataset.segmentSource)playSource(b.dataset.segmentSource,Number(b.dataset.start),Number(b.dataset.end));
     if(b.dataset.addPassage)openPassage(b.dataset.addPassage);
+    if(b.dataset.portrait)openPortrait(b.dataset.portrait);
     if(b.dataset.expand){const p=$('copy-'+b.dataset.expand),expanded=b.getAttribute('aria-expanded')==='true';if(expanded)expandedAnswers.delete(b.dataset.expand);else expandedAnswers.add(b.dataset.expand);p.classList.toggle('clamped',expanded);b.setAttribute('aria-expanded',String(!expanded));b.textContent=expanded?'Read full '+(answerById(b.dataset.expand).kind==='current'?'excerpt':'take'):'Show less';}
     if(b.dataset.reset){const row=$('answer-'+b.dataset.reset);row?.querySelectorAll('input[type=radio]').forEach(r=>{r.checked=false;});setChoice(b.dataset.reset,{decision:'unreviewed'});}
     if(b.hasAttribute('data-close-dialog'))closeDialog(b.closest('dialog'));
