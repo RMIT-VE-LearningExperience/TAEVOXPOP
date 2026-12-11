@@ -1,0 +1,22 @@
+{
+  "name": "taevoxpop-reviewer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TAE educator answer reviewer with shared decisions and source audio",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node tests/reviewer.test.cjs && node tests/shared.test.mjs",
+    "serve": "node scripts/serve.mjs",
+    "test:cloud": "node tests/cloud-smoke.mjs"
+  },
+  "engines": {
+    "node": ">=24.12.0"
+  },
+  "dependencies": {
+    "firebase": "13.5.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "linkedom": "0.18.12"
+  }
+}

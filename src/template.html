@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>TAE Vox Pops · Rebecca review</title>
+<style>/*__STYLES__*/</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to answers</a>
+<aside class="sidebar" aria-label="Course navigation">
+  <div class="brand">RMIT<span>College of Vocational Education</span></div>
+  <div class="project-label">TAE Vox Pops</div>
+  <nav id="courses" aria-label="Choose a course"></nav>
+  <div class="side-bottom">
+    <p>Content review<br><span>v005 snapshot · 11 Dec 2026</span></p>
+    <button id="help-button" class="quiet" type="button">How to use this review</button>
+  </div>
+</aside>
+<div class="workspace">
+  <header class="toolbar">
+    <div><span class="eyebrow">Educator answer review</span><span id="save-status" class="save-status" role="status">Checking saved choices…</span></div>
+    <div class="toolbar-actions">
+      <label class="reviewer-label">Reviewer <input id="reviewer" value="Rebecca" maxlength="80" autocomplete="name"></label>
+      <button id="share-button" class="secondary" type="button">Create shared review</button>
+      <button id="summary-button" class="secondary" type="button">Decisions</button>
+      <button id="finish-button" class="primary" type="button" hidden>Finish review</button>
+      <button id="import-button" class="secondary" type="button">Import choices</button>
+      <button id="export-button" class="secondary" type="button">Export backup <span aria-hidden="true">↓</span></button>
+      <input id="import-file" type="file" accept=".json,application/json" hidden>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div id="shared-banner" class="shared-banner" hidden><p id="shared-description"></p><button id="start-review-button" class="primary" type="button" hidden>Start Rebecca’s review</button></div>
+    <div class="course-heading">
+      <div><div id="course-code" class="eyebrow"></div><h1 id="course-title"></h1><p id="course-summary"></p></div>
+      <a id="word-guide" class="text-link" download>Editable Word guide <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="review-tabs" role="tablist" aria-label="Review material">
+      <button type="button" role="tab" id="tab-takes" data-view="takes" aria-controls="results" aria-selected="true">Draft takes <span id="take-count"></span></button>
+      <button type="button" role="tab" id="tab-current" data-view="current" aria-controls="results" aria-selected="false">Current v005 excerpts <span id="current-count"></span></button>
+      <button type="button" role="tab" id="tab-recordings" data-view="recordings" aria-controls="results" aria-selected="false">Complete recordings <span id="recording-count"></span></button>
+    </div>
+    <div class="filters">
+      <label class="search-label"><span>Search answers</span><input id="search" type="search" placeholder="Find a teacher, topic or phrase…"></label>
+      <label>Teacher<select id="teacher"><option value="">All teachers</option></select></label>
+      <label id="decision-filter-label">Decision<select id="decision-filter"><option value="">All decisions</option><option value="unreviewed">Not reviewed</option><option value="keep">Keep</option><option value="maybe">Maybe</option><option value="leave-out">Leave out</option></select></label>
+      <button class="quiet" id="clear-filters" type="button">Clear filters</button>
+    </div>
+    <div class="reading-note"><p id="scope-note"></p><p class="draft-note">Draft machine transcripts. Listen before choosing final wording or edit points.</p></div>
+    <div id="question-jumps" class="question-jumps" aria-label="Jump to a question"></div>
+    <p id="result-status" class="result-status" role="status" aria-live="polite"></p>
+    <section id="results" aria-labelledby="course-title"></section>
+  </main>
+  <footer class="page-footer">Shared review links save choices automatically. A browser backup and JSON/CSV exports remain available. Word edits are separate from the shared review.</footer>
+</div>
+<section id="player-panel" class="player-panel" aria-label="Source audio preview" hidden>
+  <div class="player-label"><strong id="player-teacher"></strong><span id="player-caption"></span></div>
+  <audio id="player" controls preload="metadata"></audio>
+  <button type="button" id="toggle-playback" class="primary playback-toggle" disabled>Resume</button>
+  <button type="button" id="play-full" class="quiet">Continue full recording</button>
+  <button type="button" id="close-player" class="icon-button" aria-label="Close audio preview">×</button>
+  <p id="player-message" role="status"></p>
+</section>
+<dialog id="help-dialog" aria-labelledby="help-title">
+  <div class="dialog-top"><h2 id="help-title">Reviewing the answers</h2><button type="button" data-close-dialog class="icon-button" aria-label="Close help">×</button></div>
+  <ol><li>Open your review link and choose Start review. Choose a course and compare takes under each question.</li><li>Use <strong>Listen</strong>, <strong>Pause</strong> and <strong>Resume</strong> to check a take. Current v005 excerpts shows what is already selected.</li><li>Mark Keep, Maybe or Leave out and add notes. The save status confirms when your decisions have reached the shared review.</li><li>For other ideas, open Complete recordings and add a passage with your own source times.</li><li>Check Decisions, then Finish review. The designer can see saved choices through their viewing link without a file being sent.</li></ol>
+  <p>Word guides use the same take IDs. Word edits and browser choices are separate; they do not sync automatically.</p>
+  <p>All audio and Word guides are included. When using a downloaded copy, keep Review_Media and Documents beside the HTML. Shared saving needs an internet connection; offline changes stay in the browser until they can sync.</p>
+  <label class="file-connect">Audio files are elsewhere? <input id="audio-files" type="file" accept="audio/*" multiple></label>
+</dialog>
+<dialog id="share-dialog" aria-labelledby="share-title">
+  <div class="dialog-top"><h2 id="share-title">Create a shared review</h2><button type="button" data-close-dialog class="icon-button" aria-label="Close shared review">×</button></div>
+  <p>Send the reviewer link to Rebecca. Keep the viewing link to follow her choices live. Anyone with either link can view that review; the first browser that starts it becomes its reviewer.</p>
+  <button id="create-shared-button" class="primary" type="button">Create review links</button>
+  <p id="share-message" role="status"></p>
+  <div id="share-links" hidden><label>Rebecca’s reviewer link<input id="reviewer-link" readonly></label><button type="button" class="quiet" data-copy-link="reviewer-link">Copy reviewer link</button><label>Your live viewing link<input id="dashboard-link" readonly></label><button type="button" class="quiet" data-copy-link="dashboard-link">Copy viewing link</button></div>
+</dialog>
+<dialog id="summary-dialog" aria-labelledby="summary-title">
+  <div class="dialog-top"><h2 id="summary-title">Review decisions</h2><button type="button" data-close-dialog class="icon-button" aria-label="Close review decisions">×</button></div>
+  <label>Show decisions for<select id="summary-scope"><option value="takes">Draft takes</option><option value="current">Current v005 excerpts</option></select></label>
+  <div id="decision-summary"></div><p id="completion-status" role="status"></p>
+  <button id="confirm-finish" class="primary" type="button" hidden>Mark review complete</button>
+</dialog>
+<dialog id="export-dialog" aria-labelledby="export-title">
+  <div class="dialog-top"><h2 id="export-title">Export your review</h2><button type="button" data-close-dialog class="icon-button" aria-label="Close export">×</button></div>
+  <p id="export-summary"></p><p>The download includes choices and notes from every course. It does not change the videos or send anything automatically.</p>
+  <div class="export-actions"><button id="export-json" class="primary" type="button">Download JSON</button><button id="export-csv" class="secondary" type="button">Download CSV</button></div>
+</dialog>
+<dialog id="passage-dialog" aria-labelledby="passage-title">
+  <form id="passage-form"><div class="dialog-top"><h2 id="passage-title">Add a passage</h2><button type="button" data-close-dialog class="icon-button" aria-label="Close passage form">×</button></div>
+    <p id="passage-source"></p><input id="passage-source-id" type="hidden">
+    <label>Question<select id="passage-question" required></select></label>
+    <div class="passage-times"><label>Source start<input id="passage-start" placeholder="00:01:20.000" required></label><label>Source end<input id="passage-end" placeholder="00:02:05.000" required></label></div>
+    <label>Notes<textarea id="passage-notes" rows="3" maxlength="5000" placeholder="Why this passage is useful; preferred edit points…"></textarea></label>
+    <p id="passage-error" role="alert"></p><button type="submit" class="primary">Add to review</button>
+  </form>
+</dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script id="review-data" type="application/json">/*__DATA__*/</script>
+<script id="firebase-config" type="application/json">/*__FIREBASE__*/</script>
+<script>/*__SCRIPT__*/</script>
+</body>
+</html>

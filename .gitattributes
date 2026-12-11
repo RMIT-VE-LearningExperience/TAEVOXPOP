@@ -1,0 +1,4 @@
+# The generated bundle preserves whitespace inside upstream SDK template strings.
+index.html linguist-generated=true whitespace=-blank-at-eol
+Review_Media/*.mp3 binary
+Documents/*.docx binary

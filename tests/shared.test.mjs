@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {SaveQueue,mergeChoices,counts} from '../src/shared-state.mjs';
+const old={decision:'maybe',notes:'old',updated_at:'2026-12-11T01:00:00Z'},recent={decision:'keep',notes:'new',updated_at:'2026-12-11T02:00:00Z'};
+assert.equal(mergeChoices({S1:recent},{S1:old},new Set(),false).S1.notes,'new');
+assert.equal(mergeChoices({S1:recent},{S1:old},new Set(),true).S1.notes,'old');
+assert.equal(counts([{id:'S1',course:'VET'},{id:'S2',course:'VET'}],{S1:recent}).keep,1);
+const sent=[];let release;
+const queue=new SaveQueue(async batch=>{sent.push(batch);if(sent.length===1)await new Promise(r=>{release=r;});});
+queue.enqueue('S1',old);const saving=queue.flush();queue.enqueue('S1',recent);release();await saving;
+assert.equal(sent.length,2);assert.equal(sent[1].S1.notes,'new');assert.equal(queue.pending.size,0);
+await queue.flush();queue.enqueue('S2',recent);await queue.flush();assert.equal(sent.length,3,'Empty flush must not prevent later saving');
+let fail=true;const retry=new SaveQueue(async()=>{if(fail)throw Error('offline');});retry.enqueue('S1',recent);
+await assert.rejects(retry.flush());assert.equal(retry.pending.size,1,'Offline work must be retained');
+fail=false;await retry.flush();assert.equal(retry.pending.size,0);
+console.log('PASS: shared merges, view-only snapshots, decision counts, in-flight edits, offline retry and finish-before-first-edit regression.');

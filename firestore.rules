@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn(){ return request.auth != null; }
+    function validReview(d){
+      return d.schemaVersion == 1 && d.creatorUid is string &&
+        (d.writerUid == null || d.writerUid is string) &&
+        d.reviewer is string && d.reviewer.size() <= 80 &&
+        d.choices is map && d.choices.size() <= 500 &&
+        d.customPassages is list && d.customPassages.size() <= 100 &&
+        d.catalogueId is string && d.projectSha256 is string &&
+        d.status in ['in-progress','completed'] && d.updatedAt == request.time;
+    }
+    match /reviews/{reviewId} {
+      // Links contain a random 128-bit ID. Session enumeration is denied.
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn() && reviewId.matches('^[a-zA-Z0-9_-]{20,80}$') &&
+        validReview(request.resource.data) && request.resource.data.creatorUid == request.auth.uid &&
+        request.resource.data.writerUid == null && request.resource.data.createdAt == request.time &&
+        request.resource.data.keys().hasOnly(['schemaVersion','creatorUid','writerUid','reviewer','choices',
+          'customPassages','catalogueId','projectSha256','status','createdAt','updatedAt']);
+      allow update: if signedIn() && validReview(request.resource.data) &&
+        request.resource.data.creatorUid == resource.data.creatorUid &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        request.resource.data.catalogueId == resource.data.catalogueId &&
+        request.resource.data.projectSha256 == resource.data.projectSha256 &&
+        request.resource.data.keys().hasOnly(['schemaVersion','creatorUid','writerUid','reviewer','choices',
+          'customPassages','catalogueId','projectSha256','status','createdAt','updatedAt','finishedAt']) &&
+        (
+          ((request.auth.uid == resource.data.writerUid || request.auth.uid == resource.data.creatorUid) &&
+            request.resource.data.writerUid == resource.data.writerUid)
+          ||
+          (resource.data.writerUid == null && request.resource.data.writerUid == request.auth.uid &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['writerUid','updatedAt']))
+        );
+      allow delete: if signedIn() && request.auth.uid == resource.data.creatorUid;
+    }
+    match /{document=**}{allow read,write: if false;}
+  }
+}
