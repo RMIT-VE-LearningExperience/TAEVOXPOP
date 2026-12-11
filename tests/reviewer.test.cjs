@@ -42,7 +42,8 @@ async function main(){
   assert.equal(app.document.querySelectorAll('.answer').length,17);
   assert.match(app.document.getElementById('course-title').textContent,/Introduce VET/);
   assert.equal(app.api.data.catalogue_id,'22e831fabd80');
-  assert.equal(new Set(app.api.data.sources.map(s=>s.thumbnail)).size,20);
+  assert.notEqual(app.api.data.sources.find(s=>s.id==='R1d6f6aedd6e9').thumbnail,app.api.data.sources.find(s=>s.id==='R5aba00da8076').thumbnail);
+  assert.equal(new Set(app.api.data.sources.map(s=>s.thumbnail)).size,21);
   function checkPortraits(selector,sourceFor){
     for(const row of app.document.querySelectorAll(selector)){
       const source=sourceFor(row),photo=row.querySelector('.educator-photo');

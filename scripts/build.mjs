@@ -21,4 +21,4 @@ const dist=path.join(root,'dist');await fs.rm(dist,{recursive:true,force:true});
 for(const name of ['index.html','TAE_Review.html','Review_Media','Transcripts','Documents','Thumbnails','data']){
   await fs.cp(path.join(root,name),path.join(dist,name),{recursive:true});
 }
-console.log('Built self-contained index.html with all 41 audio/transcript links, 20 educator thumbnails and seven Word guide links verified.');
+console.log('Built self-contained index.html with all 41 audio/transcript links, 21 source-matched portrait thumbnails and seven Word guide links verified.');

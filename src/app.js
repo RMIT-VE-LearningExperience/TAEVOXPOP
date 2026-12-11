@@ -146,13 +146,13 @@
     const s=sources.get(id);if(!s?.thumbnail)return;
     $('portrait-title').textContent=s.teacher;
     $('portrait-image').src=s.thumbnail;$('portrait-image').alt=s.teacher;
-    $('portrait-caption').textContent='Representative frame from '+s.thumbnail_source+' · '+clock(s.thumbnail_time,true);
+    $('portrait-caption').textContent='Representative frame from '+s.thumbnail_source+' · '+clock(s.thumbnail_time,true)+(s.credit_note?' · '+s.credit_note:'');
     showDialog('portrait-dialog');
   }
   function answerHTML(a) {
     const s=sources.get(a.source_id);
     const badge=a.kind==='current'?'Used in v005 · '+a.id : a.kind==='custom'?'Your added passage' : a.current_selects.length?'Includes v005 '+a.current_selects.join(', '):'';
-    return '<article class="answer" id="answer-'+a.id+'" data-answer="'+a.id+'"><div class="answer-meta">'+portraitHTML(s)+'<div class="educator-details"><h3>'+escapeHTML(a.teacher)+'</h3><div class="answer-id">'+escapeHTML(a.id)+'</div><div class="time-range">'+clock(a.source_in,true)+' – '+clock(a.source_out,true)+'<br>'+clock(a.source_out-a.source_in)+' source audio</div><button type="button" class="listen" data-listen="'+a.id+'">▶ Listen</button><span class="source-name">'+escapeHTML(s.file_name)+'</span></div></div><div class="answer-copy">'+
+    return '<article class="answer" id="answer-'+a.id+'" data-answer="'+a.id+'"><div class="answer-meta">'+portraitHTML(s)+'<div class="educator-details"><h3>'+escapeHTML(a.teacher)+'</h3>'+(s.credit_note?'<p class="credit-note">'+escapeHTML(s.credit_note)+'</p>':'')+'<div class="answer-id">'+escapeHTML(a.id)+'</div><div class="time-range">'+clock(a.source_in,true)+' – '+clock(a.source_out,true)+'<br>'+clock(a.source_out-a.source_in)+' source audio</div><button type="button" class="listen" data-listen="'+a.id+'">▶ Listen</button><span class="source-name">'+escapeHTML(s.file_name)+'</span></div></div><div class="answer-copy">'+
       (badge?'<span class="badge">'+escapeHTML(badge)+'</span>':'')+
       '<p id="copy-'+a.id+'" class="'+(expandedAnswers.has(a.id)?'':'clamped')+'">'+escapeHTML(a.text)+'</p><button type="button" class="expand" data-expand="'+a.id+'" aria-expanded="'+expandedAnswers.has(a.id)+'" aria-controls="copy-'+a.id+'">'+(expandedAnswers.has(a.id)?'Show less':'Read full '+(a.kind==='current'?'excerpt':'take'))+'</button>'+
       (a.flags?.length?'<p class="quality">'+escapeHTML(a.flags.join(' '))+'</p>':'')+
