@@ -1,5 +1,5 @@
 SOURCE: Videos/Phil/Phil07-12-2026_11-16-24_A.mov
-TEACHER: Andy Barimah
+TEACHER: Paul Bozic
 STATUS: Draft machine transcript; verify against source audio.
 TIMING: Elapsed seconds from the original source.
 

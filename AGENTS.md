@@ -6,4 +6,4 @@
 - Test Pause/Resume at the same position, rapid selection changes, end-of-passage replay, offline retry, reload recovery and read-only viewing links.
 - Never commit reviewer session links, tokens, local response backups or `node_modules`. The owner approved public interview content; that does not approve publishing private feedback links.
 - Keep all runtime media and Word links relative and complete. The original MOV files and the Premiere project are outside this repository; do not introduce broken references to a designer's local Mac.
-- Review content is a draft snapshot. Do not treat transcript-based navigation marks as final edit points. Maddy is the interviewer; the confirmed teacher credit is Andy Barimah.
+- Review content is a draft snapshot. Do not treat transcript-based navigation marks as final edit points. Maddy is the interviewer; Andy Barimah (mural / Youth Work) and Paul Bozic (plumbing) are separate, user-confirmed teachers. Preserve historical custom passages when correcting source credits.

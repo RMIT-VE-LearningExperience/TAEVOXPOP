@@ -34,7 +34,7 @@
     const source = data.sources.find(s => s.id === a?.source_id);
     const course = data.courses.find(c => c.code === a?.course);
     return Boolean(a && /^CUSTOM-[a-z0-9-]{1,80}$/i.test(a.id) && source && course &&
-      source.course === a.course && source.teacher === a.teacher && a.kind === 'custom' &&
+      source.course === a.course && (source.teacher === a.teacher || source.credit_aliases?.includes(a.teacher)) && a.kind === 'custom' &&
       course.questions.some(q => q.number === a.question) && Number.isFinite(a.source_in) &&
       Number.isFinite(a.source_out) && a.source_in >= 0 && a.source_in < a.source_out &&
       a.source_out <= source.duration && typeof a.text === 'string' && a.text.length <= 200000);
@@ -42,7 +42,7 @@
   function validateImport(input, data) {
     if (!input || input.schema !== SCHEMA || !Array.isArray(input.choices)) throw new Error('Choose a TAE review JSON exported by this reviewer.');
     if (input.choices.length > 10000) throw new Error('This review file contains too many entries.');
-    const custom = (input.custom_passages || []).filter(a => validCustom(a, data));
+    const custom = (input.custom_passages || []).filter(a => validCustom(a, data)).map(a => ({...a,teacher:data.sources.find(s=>s.id===a.source_id).teacher}));
     const known = new Set([...data.answers, ...custom].map(a => a.id));
     const choices = Object.create(null); let ignored = 0;
     for (const item of input.choices) {
@@ -356,7 +356,7 @@
       $('shared-banner').hidden=false;
       const connection=await getCloud().connect(reviewId,mode,(value,meta)=>{
         sharedValue=value;readOnly=meta.readOnly;
-        const custom=(value.customPassages||[]).filter(a=>validCustom(a,data));
+        const custom=(value.customPassages||[]).filter(a=>validCustom(a,data)).map(a=>({...a,teacher:sources.get(a.source_id).teacher}));
         for(const a of custom)if(!answerById(a.id))state.custom.push(a);
         const known=new Set(allAnswers().map(a=>a.id));const remote=Object.create(null);
         for(const [id,r] of Object.entries(value.choices||{}))if(known.has(id)&&r&&DECISIONS.includes(r.decision)&&typeof r.notes==='string'&&r.notes.length<=5000&&Number.isFinite(Date.parse(r.updated_at)))remote[id]=r;

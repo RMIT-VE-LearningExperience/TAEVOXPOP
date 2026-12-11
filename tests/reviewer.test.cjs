@@ -44,6 +44,18 @@ async function main(){
   assert.equal(app.api.data.catalogue_id,'22e831fabd80');
   assert.notEqual(app.api.data.sources.find(s=>s.id==='R1d6f6aedd6e9').thumbnail,app.api.data.sources.find(s=>s.id==='R5aba00da8076').thumbnail);
   assert.equal(new Set(app.api.data.sources.map(s=>s.thumbnail)).size,21);
+  const paulSource=app.api.data.sources.find(s=>s.id==='R1d6f6aedd6e9');
+  assert.equal(paulSource.teacher,'Paul Bozic');
+  assert.ok(!paulSource.credit_note);
+  assert.equal(new Set(app.api.data.sources.map(s=>s.teacher)).size,21);
+  const historicalCustom={id:'CUSTOM-historical-paul',kind:'custom',course:'ONA',question:1,teacher:'Andy Barimah',source_id:paulSource.id,source_in:20,source_out:40,text:'A previously saved passage',current_selects:[]};
+  const migrated=core.validateImport({schema:core.SCHEMA,custom_passages:[historicalCustom],choices:[{answer_id:historicalCustom.id,decision:'keep',notes:'Retain my existing note',updated_at:'2026-12-11T00:00:00Z'}]},app.api.data);
+  assert.equal(migrated.custom.length,1);
+  assert.equal(migrated.custom[0].teacher,'Paul Bozic');
+  assert.equal(migrated.choices[historicalCustom.id].notes,'Retain my existing note');
+  assert.ok(!core.validCustom({...historicalCustom,teacher:'Someone else'},app.api.data));
+  const legacyStorage=new Memory();
+  legacyStorage.setItem('rmit-tae-rebecca-review-v1',JSON.stringify({schema:core.SCHEMA,custom_passages:[historicalCustom],choices:[{answer_id:historicalCustom.id,decision:'keep',notes:'My saved review',updated_at:'2026-12-11T00:00:00Z'}]}));
   function checkPortraits(selector,sourceFor){
     for(const row of app.document.querySelectorAll(selector)){
       const source=sourceFor(row),photo=row.querySelector('.educator-photo');
@@ -114,6 +126,9 @@ async function main(){
   app.click('#export-json');app.click('#export-csv');
   assert.equal(app.downloads.length,2);
   assert.ok(app.downloads[0].name.endsWith('.json')&&app.downloads[1].name.endsWith('.csv'));
+  const legacyReload=setup(legacyStorage);
+  assert.equal(legacyReload.api.state.custom[0].teacher,'Paul Bozic');
+  assert.equal(legacyReload.api.state.choices[historicalCustom.id].notes,'My saved review');
   const restored=setup(app.storage);assert.equal(restored.api.state.choices[id].decision,'keep');assert.equal(restored.api.state.choices[id].notes,note.value);
   app.click('[data-view="recordings"]');
   const source=app.api.data.sources.find(s=>s.course==='FAC');app.click('[data-add-passage="'+source.id+'"]');

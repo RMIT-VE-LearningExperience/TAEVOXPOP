@@ -16,7 +16,7 @@ The first browser that starts a reviewer link becomes its writer. Other browsers
 
 ## Included
 
-- Seven courses and 21 questions; all 20 educators, with matching portrait thumbnails beside takes, excerpts and recordings. Click an answer portrait to enlarge it.
+- Seven courses and 21 questions; all 21 educators, with matching portrait thumbnails beside takes, excerpts and recordings. Click an answer portrait to enlarge it.
 - 113 draft navigation takes and 37 source excerpts used in the v005 snapshot.
 - Complete transcripts and 41 browser-compatible MP3 source previews. An identical duplicate is listed once.
 - Seven editable Word guides in `Documents`, with matching take IDs.
@@ -61,4 +61,4 @@ firebase deploy --only auth,firestore,hosting --project taevoxpop-rmit
 
 On an RMIT-managed Mac, leave desktop applications and signed-in browser control to the user. Use ordinary file processing, DOM tests and HTTP/SDK tests; do not use desktop automation.
 
-Portraits are real 480 × 360 frames from the source videos, matched using the confirmed teacher catalogue. Representative portraits are reused only across matching source recordings. The plumbing source has a separate portrait because it shows a different person from the mural recording; its credit is under review. `data/thumbnails.json` records the source and timestamp; `scripts/prepare-thumbnails.py` can regenerate these assets when supplied with the original media root and framing measurements. Thumbnail metadata does not alter answer IDs or existing review decisions.
+Portraits are real 480 × 360 frames from the source videos, matched using the confirmed teacher catalogue. Representative portraits are reused only across matching source recordings. Paul Bozic’s plumbing recording and Andy Barimah’s mural recording have separate portraits and confirmed credits. `data/thumbnails.json` records the source and timestamp; `scripts/prepare-thumbnails.py` can regenerate these assets when supplied with the original media root and framing measurements. Thumbnail metadata does not alter answer IDs or existing review decisions.

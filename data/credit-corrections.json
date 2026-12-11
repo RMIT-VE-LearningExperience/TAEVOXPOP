@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-11",
+  "source_id": "R1d6f6aedd6e9",
+  "source_file": "Videos/Phil/Phil07-12-2026_11-16-24_A.mov",
+  "previous_credit": "Andy Barimah",
+  "confirmed_credit": "Paul Bozic",
+  "confirmation": "User: Okay it is Paul Bozic",
+  "affected_answer_ids": [
+    "ONA-T-6d64263a8a0b",
+    "ONA-T-062bb51ee414",
+    "ONA-T-cc28d9693321",
+    "ONA-T-dd21129a446a"
+  ],
+  "stable_catalogue_id": "22e831fabd80",
+  "answer_ids_preserved": true,
+  "existing_choices_untouched": true,
+  "historical_credit_alias_scope": "This source only; old custom passages are normalised to the confirmed name on load."
+}

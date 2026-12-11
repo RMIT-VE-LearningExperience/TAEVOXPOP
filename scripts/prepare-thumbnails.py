@@ -26,6 +26,7 @@ def main():
     dest=REPO/'Thumbnails';dest.mkdir(exist_ok=True)
     manifest=[]
     for teacher in sorted({s['teacher'] for s in data['sources']}):
+        if teacher=='Paul Bozic':continue  # Source-specific portrait below; no current v005 excerpt.
         answer=next(a for a in data['answers'] if a['kind']=='current' and a['teacher']==teacher)
         source=next(s for s in data['sources'] if s['id']==answer['source_id'])
         measured=measurements[answer['id']]
@@ -64,12 +65,13 @@ def main():
     assert len(manifest)==20 and len({m['path'] for m in manifest})==20
     # Do not let a catalogue name override assign a different person's portrait.
     recording=next(s for s in data['sources'] if s['id']=='R1d6f6aedd6e9')
+    assert recording['teacher']=='Paul Bozic'
     rel='Thumbnails/source-'+recording['id']+'.jpg'
     subprocess.run(['ffmpeg','-v','error','-nostdin','-y','-ss','40',
         '-i',str(args.media_root/recording['relative_path']),'-frames:v','1',
         '-vf','scale=960:540,crop=480:360:280:35,setsar=1','-q:v','3',str(REPO/rel)],check=True)
     recording.update(thumbnail=rel,thumbnail_source=recording['file_name'],thumbnail_time=40.0)
-    manifest.append(dict(teacher=recording['teacher'],identity_status='source credit under review; separate person from mural recording',
+    manifest.append(dict(teacher=recording['teacher'],identity_status='User confirmed Paul Bozic on 11 December 2026; separate from Andy Barimah',
         path=rel,width=480,height=360,source_id=recording['id'],source_file=recording['relative_path'],source_time=40.0,
         selection_id=None,sha256=hashlib.sha256((REPO/rel).read_bytes()).hexdigest()))
     assert all(s.get('thumbnail') for s in data['sources'])

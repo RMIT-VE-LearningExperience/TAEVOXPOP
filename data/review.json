@@ -188,6 +188,7 @@
       ],
       "teachers": [
         "Andy Barimah",
+        "Paul Bozic",
         "Shamini Salvanathan"
       ],
       "word_file": "Documents/TAE_ONA_Rebecca_Review_Guide.docx"
@@ -3606,7 +3607,7 @@
     {
       "id": "R1d6f6aedd6e9",
       "course": "ONA",
-      "teacher": "Andy Barimah",
+      "teacher": "Paul Bozic",
       "relative_path": "Videos/Phil/Phil07-12-2026_11-16-24_A.mov",
       "file_name": "Phil07-12-2026_11-16-24_A.mov",
       "duration": 862.5,
@@ -3833,7 +3834,9 @@
       "thumbnail": "Thumbnails/source-R1d6f6aedd6e9.jpg",
       "thumbnail_source": "Phil07-12-2026_11-16-24_A.mov",
       "thumbnail_time": 40.0,
-      "credit_note": "Credit check: the shoot roster and spoken question indicate Paul Bozic. The earlier Andy label awaits confirmation."
+      "credit_aliases": [
+        "Andy Barimah"
+      ]
     },
     {
       "id": "R83b100100077",
@@ -6269,7 +6272,7 @@
       "kind": "take",
       "course": "ONA",
       "question": 1,
-      "teacher": "Andy Barimah",
+      "teacher": "Paul Bozic",
       "source_id": "R1d6f6aedd6e9",
       "source_in": 11.2,
       "source_out": 118.18,
@@ -6286,7 +6289,7 @@
       "kind": "take",
       "course": "ONA",
       "question": 2,
-      "teacher": "Andy Barimah",
+      "teacher": "Paul Bozic",
       "source_id": "R1d6f6aedd6e9",
       "source_in": 126.2,
       "source_out": 311.28,
@@ -6303,7 +6306,7 @@
       "kind": "take",
       "course": "ONA",
       "question": 2,
-      "teacher": "Andy Barimah",
+      "teacher": "Paul Bozic",
       "source_id": "R1d6f6aedd6e9",
       "source_in": 317.68,
       "source_out": 466.88,
@@ -6321,7 +6324,7 @@
       "kind": "take",
       "course": "ONA",
       "question": 2,
-      "teacher": "Andy Barimah",
+      "teacher": "Paul Bozic",
       "source_id": "R1d6f6aedd6e9",
       "source_in": 473.62,
       "source_out": 550.0,
@@ -6423,6 +6426,6 @@
       "duplicate_of": "Videos/Mick Kay/25-11-2026_09-34-43_A.MOV"
     }
   ],
-  "scope": "All 20 educators and all unique interview recordings. Draft navigation takes plus current v005 excerpts. Full transcripts are always retained.",
+  "scope": "All 21 educators and all unique interview recordings. Draft navigation takes plus current v005 excerpts. Full transcripts are always retained.",
   "catalogue_id": "22e831fabd80"
 }
