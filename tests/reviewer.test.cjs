@@ -25,6 +25,11 @@ function setup(storage=new Memory(),hash='',search='',cloudAdapter=null){
   document.querySelectorAll('dialog').forEach(d=>{d.showModal=()=>d.setAttribute('open','');d.close=()=>d.removeAttribute('open');});
   window.HTMLElement.prototype.scrollIntoView=()=>{};
   const context=vm.createContext({window,document,localStorage:storage,location:{hash,search,href:'https://example.test/'+search},console,URL,URLSearchParams,Blob,setTimeout,clearTimeout});
+  const video=document.getElementById('movie');
+  video.currentTime=0;video.paused=true;video.readyState=4;
+  video.load=()=>{video.currentTime=0;};video.play=()=>{video.paused=false;video.onplay?.();return Promise.resolve();};
+  video.pause=()=>{video.paused=true;video.onpause?.();};
+  vm.runInContext(fs.readFileSync(path.join(root,'src/films.js'),'utf8'),context,{filename:'films.js'});
   vm.runInContext(code,context,{filename:'app.js'});
   return {window,document,api:window.TAEReview,storage,downloads,click(selector){const el=document.querySelector(selector);assert.ok(el,'Missing '+selector);el.dispatchEvent(new window.Event('click',{bubbles:true}));},change(el,type='change'){el.dispatchEvent(new window.Event(type,{bubbles:true}));}};
 }
@@ -37,7 +42,32 @@ async function main(){
   assert.ok(core.csvCell('=IMPORTXML("x")').startsWith('"\'='));
   assert.equal(core.fileDate(new Date('2026-12-10T23:30:00Z')),'2026-12-11');
   assert.equal(core.escapeHTML('<img onerror="x">'),'&lt;img onerror=&quot;x&quot;&gt;');
-  const app=setup();
+  const watch=setup(new Memory(),'#OND-multi-316');
+  const el=id=>watch.document.getElementById(id), movie=el('movie');
+  assert.equal(watch.api.data.films.answers.length,34);
+  assert.equal(movie.currentTime,316);
+  assert.equal(el('speaker').textContent,'Nat Bates');
+  watch.click('#movie-toggle');assert.equal(movie.paused,false);
+  watch.click('#movie-toggle');assert.equal(movie.paused,true);assert.equal(movie.currentTime,316);
+  watch.click('#replay-end');assert.equal(movie.currentTime,317.52);
+  watch.click('[data-vote="maybe"]');watch.click('#stamp');
+  assert.ok(movie.paused);
+  const record=watch.api.exportData().choices[0];
+  assert.equal(record.answer_id,'FILM-v005-OND-B04');
+  assert.equal(record.source_ranges.length,3);assert.match(record.notes,/Multi 05:17/);
+  watch.click('[data-cut="1"]');assert.ok(Math.abs(movie.currentTime-189.76)<0.001);
+  assert.equal(el('film-note').value,record.notes);
+  watch.click('#movie-toggle');el('stop-at-end').checked=true;movie.currentTime=203.81;movie.ontimeupdate();
+  assert.ok(movie.paused);assert.equal(el('speaker').textContent,'Nat Bates');
+  watch.click('#summary-button');assert.match(el('decision-summary').textContent,/Nat Bates/);
+  watch.click('[data-open-answer="FILM-v005-OND-B04"]');
+  assert.equal(movie.currentTime,252.68);
+  assert.equal(setup(watch.storage,'#OND').api.state.choices[record.answer_id].decision,'maybe');
+  watch.click('[data-course="VET"]');
+  watch.click('.person');watch.click('#next-answer');assert.equal(el('speaker').textContent,'Adam David');
+  watch.click('[data-cut="1"]');assert.equal(el('speaker').textContent,'Helen Rushby');
+  watch.click('#browse');assert.ok(movie.paused);assert.ok(el('films').hidden);
+  const app=setup();app.click('#browse');
   assert.equal(app.document.querySelectorAll('[data-course]').length,7);
   assert.equal(app.document.querySelectorAll('.answer').length,17);
   assert.match(app.document.getElementById('course-title').textContent,/Introduce VET/);
@@ -162,7 +192,9 @@ async function main(){
   const mock={uid:'writer',async connect(_,mode,callback){receive=callback;const readOnly=mode!=='reviewer';callback(remote,{readOnly,fromCache:false,pending:false});return{readOnly,uid:'writer',value:remote};},async save(choices,custom,reviewer){saves++;Object.assign(remote.choices,choices);remote.customPassages=custom;remote.reviewer=reviewer;remote.status='in-progress';receive(remote,{readOnly:false,fromCache:false,pending:false});},async finish(){remote.status='completed';receive(remote,{readOnly:false,fromCache:false,pending:false});}};
   const shared=setup(new Memory(),'','?review='+session,mock);await new Promise(r=>setTimeout(r,20));
   const sharedId=shared.api.data.answers.find(a=>a.kind==='take'&&a.course==='VET').id;
+  shared.click('[data-vote="keep"]');
   shared.api.setChoice(sharedId,{decision:'keep',notes:'Cloud saved note'});await new Promise(r=>setTimeout(r,800));
+  assert.equal(remote.choices['FILM-v005-VET-B01'].source_ref.film_starts.multi,45.28);
   assert.ok(saves>0);assert.equal(remote.choices[sharedId].notes,'Cloud saved note');assert.equal(remote.choices[sharedId].source_ref.course,'VET');
   shared.click('#finish-button');shared.click('#confirm-finish');await new Promise(r=>setTimeout(r,20));assert.equal(remote.status,'completed');
   shared.api.setChoice(sharedId,{decision:'maybe'});await new Promise(r=>setTimeout(r,800));assert.equal(remote.choices[sharedId].decision,'maybe');assert.equal(remote.status,'in-progress');
@@ -170,6 +202,8 @@ async function main(){
   const dashboard=setup(new Memory(),'','?review='+session+'&view=dashboard',observer);await new Promise(r=>setTimeout(r,20));
   dashboard.api.setChoice(sharedId,{decision:'leave-out'});assert.equal(dashboard.api.state.choices[sharedId].decision,'maybe');
   assert.ok(dashboard.document.querySelector('[data-choice]').disabled);
+  assert.ok(dashboard.document.querySelector('[data-vote]').disabled);
+  assert.ok(dashboard.document.getElementById('film-note').disabled);
   // Source and Word links resolve without requesting external resources.
   for(const s of app.api.data.sources){assert.ok(fs.existsSync(path.join(root,s.audio)));assert.ok(fs.existsSync(path.join(root,s.thumbnail)));assert.ok(fs.existsSync(path.join(root,'dist',s.thumbnail)));}
   for(const c of app.api.data.courses){assert.ok(fs.existsSync(path.join(root,c.word_file)));}

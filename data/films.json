@@ -1,0 +1,1434 @@
+{
+  "project_sha256": "73b3b4f688706c0ef5a59459fb31b3501355b2e59d3cd749eac71759ffb1c769",
+  "courses": {
+    "VET": [
+      {
+        "path": "Videos/Approved_v005/TAE_VET_v005_APPROVED_ASSEMBLY_SOURCE_COLOUR_720p.mp4",
+        "seconds": 278.32,
+        "chapters": [
+          {
+            "at": 32.8,
+            "q": 1,
+            "prompt": "Can you think of a moment in your own teaching where understanding how the VET system actually works, the rules, the standards or the framework, made a real difference to how you handled something?"
+          },
+          {
+            "at": 45.28,
+            "q": 1,
+            "id": "FILM-v005-VET-B01",
+            "end": 115.56
+          },
+          {
+            "at": 115.56,
+            "q": 2,
+            "prompt": "What's something about working with learners, or about your own growth as a trainer, that really stood out to you early on, and is there something about it you're still learning or figuring out, even now?"
+          },
+          {
+            "at": 126.76,
+            "q": 2,
+            "id": "FILM-v005-VET-B02",
+            "end": 215.12
+          },
+          {
+            "at": 215.12,
+            "q": 2,
+            "id": "FILM-v005-VET-B03",
+            "end": 268.28
+          }
+        ]
+      },
+      {
+        "path": "Videos/One_Educator_v005/TAE_VET_ONE_EDUCATOR_v005_REVIEW_SOURCE_COLOUR_720p.mp4",
+        "seconds": 189.96,
+        "chapters": [
+          {
+            "at": 32.8,
+            "q": 1,
+            "prompt": "Can you think of a moment in your own teaching where understanding how the VET system actually works, the rules, the standards or the framework, made a real difference to how you handled something?"
+          },
+          {
+            "at": 45.28,
+            "q": 1,
+            "id": "FILM-v005-VET-B01",
+            "end": 115.56
+          },
+          {
+            "at": 115.56,
+            "q": 2,
+            "prompt": "What's something about working with learners, or about your own growth as a trainer, that really stood out to you early on, and is there something about it you're still learning or figuring out, even now?"
+          },
+          {
+            "at": 126.76,
+            "q": 2,
+            "id": "FILM-v005-VET-B03",
+            "end": 179.92
+          }
+        ]
+      }
+    ],
+    "OND": [
+      {
+        "path": "Videos/Approved_v005/TAE_OND_v005_APPROVED_ASSEMBLY_SOURCE_COLOUR_720p.mp4",
+        "seconds": 341.56,
+        "chapters": [
+          {
+            "at": 32.8,
+            "q": 1,
+            "prompt": "Thinking back to your early experiences with online learning, what surprised you most about teaching or facilitating online, and what helped you become more effective?"
+          },
+          {
+            "at": 42.6,
+            "q": 1,
+            "id": "FILM-v005-OND-B01",
+            "end": 106.2
+          },
+          {
+            "at": 106.2,
+            "q": 1,
+            "id": "FILM-v005-OND-B02",
+            "end": 177.44
+          },
+          {
+            "at": 177.44,
+            "q": 2,
+            "prompt": "What's one thing you've learned about keeping learners engaged, supported and connected in an online environment, and is there something you're still learning or improving today?"
+          },
+          {
+            "at": 188.52,
+            "q": 2,
+            "id": "FILM-v005-OND-B03",
+            "end": 252.68
+          },
+          {
+            "at": 252.68,
+            "q": 2,
+            "id": "FILM-v005-OND-B04",
+            "end": 331.52
+          }
+        ]
+      },
+      {
+        "path": "Videos/One_Educator_v005/TAE_OND_ONE_EDUCATOR_v005_REVIEW_SOURCE_COLOUR_720p.mp4",
+        "seconds": 213.8,
+        "chapters": [
+          {
+            "at": 32.8,
+            "q": 1,
+            "prompt": "Thinking back to your early experiences with online learning, what surprised you most about teaching or facilitating online, and what helped you become more effective?"
+          },
+          {
+            "at": 42.6,
+            "q": 1,
+            "id": "FILM-v005-OND-B02",
+            "end": 113.84
+          },
+          {
+            "at": 113.84,
+            "q": 2,
+            "prompt": "What's one thing you've learned about keeping learners engaged, supported and connected in an online environment, and is there something you're still learning or improving today?"
+          },
+          {
+            "at": 124.92,
+            "q": 2,
+            "id": "FILM-v005-OND-B04",
+            "end": 203.76
+          }
+        ]
+      }
+    ],
+    "WSI": [
+      {
+        "path": "Videos/Approved_v005/TAE_WSI_v005_APPROVED_ASSEMBLY_SOURCE_COLOUR_720p.mp4",
+        "seconds": 405.88,
+        "chapters": [
+          {
+            "at": 32.8,
+            "q": 1,
+            "prompt": "What's something you've learned about how adults learn best, and how did that change the way you train people?"
+          },
+          {
+            "at": 40.8,
+            "q": 1,
+            "id": "FILM-v005-WSI-B01",
+            "end": 85.08
+          },
+          {
+            "at": 85.08,
+            "q": 1,
+            "id": "FILM-v005-WSI-B02",
+            "end": 119.88
+          },
+          {
+            "at": 119.88,
+            "q": 2,
+            "prompt": "Can you think of a time when understanding your learners' needs made a big difference to the success of a training session?"
+          },
+          {
+            "at": 127.88,
+            "q": 2,
+            "id": "FILM-v005-WSI-B03",
+            "end": 198.88
+          },
+          {
+            "at": 198.88,
+            "q": 3,
+            "prompt": "What's one thing you've learned about planning training that you wish you'd known when you first started?"
+          },
+          {
+            "at": 206.88,
+            "q": 3,
+            "id": "FILM-v005-WSI-B04",
+            "end": 239.12
+          },
+          {
+            "at": 239.12,
+            "q": 3,
+            "id": "FILM-v005-WSI-B05",
+            "end": 275.2
+          },
+          {
+            "at": 275.2,
+            "q": 4,
+            "prompt": "What's one communication or coaching technique that's had the biggest impact on your effectiveness as a trainer?"
+          },
+          {
+            "at": 283.6,
+            "q": 4,
+            "id": "FILM-v005-WSI-B06",
+            "end": 302.36
+          },
+          {
+            "at": 302.36,
+            "q": 4,
+            "id": "FILM-v005-WSI-B07",
+            "end": 350.28
+          },
+          {
+            "at": 350.28,
+            "q": 5,
+            "prompt": "What's one piece of learner feedback, or one reflection about your own practice, that genuinely helped you become a better trainer?"
+          },
+          {
+            "at": 358.8,
+            "q": 5,
+            "id": "FILM-v005-WSI-B08",
+            "end": 395.84
+          }
+        ]
+      },
+      {
+        "path": "Videos/One_Educator_v005/TAE_WSI_ONE_EDUCATOR_v005_REVIEW_SOURCE_COLOUR_720p.mp4",
+        "seconds": 316.24,
+        "chapters": [
+          {
+            "at": 32.8,
+            "q": 1,
+            "prompt": "What's something you've learned about how adults learn best, and how did that change the way you train people?"
+          },
+          {
+            "at": 40.8,
+            "q": 1,
+            "id": "FILM-v005-WSI-B01",
+            "end": 85.08
+          },
+          {
+            "at": 85.08,
+            "q": 2,
+            "prompt": "Can you think of a time when understanding your learners' needs made a big difference to the success of a training session?"
+          },
+          {
+            "at": 93.08,
+            "q": 2,
+            "id": "FILM-v005-WSI-B03",
+            "end": 164.08
+          },
+          {
+            "at": 164.08,
+            "q": 3,
+            "prompt": "What's one thing you've learned about planning training that you wish you'd known when you first started?"
+          },
+          {
+            "at": 172.08,
+            "q": 3,
+            "id": "FILM-v005-WSI-B04",
+            "end": 204.32
+          },
+          {
+            "at": 204.32,
+            "q": 4,
+            "prompt": "What's one communication or coaching technique that's had the biggest impact on your effectiveness as a trainer?"
+          },
+          {
+            "at": 212.72,
+            "q": 4,
+            "id": "FILM-v005-WSI-B07",
+            "end": 260.64
+          },
+          {
+            "at": 260.64,
+            "q": 5,
+            "prompt": "What's one piece of learner feedback, or one reflection about your own practice, that genuinely helped you become a better trainer?"
+          },
+          {
+            "at": 269.16,
+            "q": 5,
+            "id": "FILM-v005-WSI-B08",
+            "end": 306.2
+          }
+        ]
+      }
+    ],
+    "ASS": [
+      {
+        "path": "Videos/Approved_v005/TAE_ASS_v005_APPROVED_ASSEMBLY_SOURCE_COLOUR_720p.mp4",
+        "seconds": 315.72,
+        "chapters": [
+          {
+            "at": 32.8,
+            "q": 1,
+            "prompt": "Can you remember a time when really understanding a training package, qualification, skill set or unit of competency changed the way you planned training or assessment?"
+          },
+          {
+            "at": 43.92,
+            "q": 1,
+            "id": "FILM-v005-ASS-B01",
+            "end": 83.64
+          },
+          {
+            "at": 83.64,
+            "q": 2,
+            "prompt": "What's one thing about competency-based assessment that you wish every new trainer or assessor understood from day one?"
+          },
+          {
+            "at": 92.24,
+            "q": 2,
+            "id": "FILM-v005-ASS-B02",
+            "end": 119.52
+          },
+          {
+            "at": 119.52,
+            "q": 2,
+            "id": "FILM-v005-ASS-B03",
+            "end": 165.08
+          },
+          {
+            "at": 165.08,
+            "q": 3,
+            "prompt": "Can you think of a time when making an assessment decision was more challenging than you expected, and what helped you make the right call?"
+          },
+          {
+            "at": 174.08,
+            "q": 3,
+            "id": "FILM-v005-ASS-B04",
+            "end": 203.04
+          },
+          {
+            "at": 203.04,
+            "q": 3,
+            "id": "FILM-v005-ASS-B05",
+            "end": 244.92
+          },
+          {
+            "at": 244.92,
+            "q": 4,
+            "prompt": "What's one thing you've learned from participating in assessment validation that has improved your assessment practice?"
+          },
+          {
+            "at": 252.92,
+            "q": 4,
+            "id": "FILM-v005-ASS-B06",
+            "end": 305.68
+          }
+        ]
+      },
+      {
+        "path": "Videos/One_Educator_v005/TAE_ASS_ONE_EDUCATOR_v005_REVIEW_SOURCE_COLOUR_720p.mp4",
+        "seconds": 228.28,
+        "chapters": [
+          {
+            "at": 32.8,
+            "q": 1,
+            "prompt": "Can you remember a time when really understanding a training package, qualification, skill set or unit of competency changed the way you planned training or assessment?"
+          },
+          {
+            "at": 43.92,
+            "q": 1,
+            "id": "FILM-v005-ASS-B01",
+            "end": 83.64
+          },
+          {
+            "at": 83.64,
+            "q": 2,
+            "prompt": "What's one thing about competency-based assessment that you wish every new trainer or assessor understood from day one?"
+          },
+          {
+            "at": 92.24,
+            "q": 2,
+            "id": "FILM-v005-ASS-B02",
+            "end": 119.52
+          },
+          {
+            "at": 119.52,
+            "q": 3,
+            "prompt": "Can you think of a time when making an assessment decision was more challenging than you expected, and what helped you make the right call?"
+          },
+          {
+            "at": 128.52,
+            "q": 3,
+            "id": "FILM-v005-ASS-B04",
+            "end": 157.48
+          },
+          {
+            "at": 157.48,
+            "q": 4,
+            "prompt": "What's one thing you've learned from participating in assessment validation that has improved your assessment practice?"
+          },
+          {
+            "at": 165.48,
+            "q": 4,
+            "id": "FILM-v005-ASS-B06",
+            "end": 218.24
+          }
+        ]
+      }
+    ],
+    "FSK": [
+      {
+        "path": "Videos/Approved_v005/TAE_FSK_v005_APPROVED_ASSEMBLY_SOURCE_COLOUR_720p.mp4",
+        "seconds": 293.44,
+        "chapters": [
+          {
+            "at": 32.8,
+            "q": 1,
+            "prompt": "Can you think of a time when you realised a learner was struggling with a foundation skill rather than the vocational content itself, and what did that teach you?"
+          },
+          {
+            "at": 42.68,
+            "q": 1,
+            "id": "FILM-v005-FSK-B01",
+            "end": 87.84
+          },
+          {
+            "at": 87.84,
+            "q": 1,
+            "id": "FILM-v005-FSK-B02",
+            "end": 139.32
+          },
+          {
+            "at": 139.32,
+            "q": 2,
+            "prompt": "What's one foundation skill strategy, resource or piece of advice that has made a real difference to learner success, and what have you learned from using it?"
+          },
+          {
+            "at": 149.56,
+            "q": 2,
+            "id": "FILM-v005-FSK-B03",
+            "end": 223.4
+          },
+          {
+            "at": 223.4,
+            "q": 2,
+            "id": "FILM-v005-FSK-B04",
+            "end": 283.4
+          }
+        ]
+      },
+      {
+        "path": "Videos/One_Educator_v005/TAE_FSK_ONE_EDUCATOR_v005_REVIEW_SOURCE_COLOUR_720p.mp4",
+        "seconds": 181.96,
+        "chapters": [
+          {
+            "at": 32.8,
+            "q": 1,
+            "prompt": "Can you think of a time when you realised a learner was struggling with a foundation skill rather than the vocational content itself, and what did that teach you?"
+          },
+          {
+            "at": 42.68,
+            "q": 1,
+            "id": "FILM-v005-FSK-B01",
+            "end": 87.84
+          },
+          {
+            "at": 87.84,
+            "q": 2,
+            "prompt": "What's one foundation skill strategy, resource or piece of advice that has made a real difference to learner success, and what have you learned from using it?"
+          },
+          {
+            "at": 98.08,
+            "q": 2,
+            "id": "FILM-v005-FSK-B03",
+            "end": 171.92
+          }
+        ]
+      }
+    ],
+    "FAC": [
+      {
+        "path": "Videos/Approved_v005/TAE_FAC_v005_APPROVED_ASSEMBLY_SOURCE_COLOUR_720p.mp4",
+        "seconds": 303.52,
+        "chapters": [
+          {
+            "at": 32.8,
+            "q": 1,
+            "prompt": "What's something you've learned about how adults learn that changed the way you train people?"
+          },
+          {
+            "at": 40.8,
+            "q": 1,
+            "id": "FILM-v005-FAC-B01",
+            "end": 66.6
+          },
+          {
+            "at": 66.6,
+            "q": 2,
+            "prompt": "What's one lesson you've learned about designing training that made your training more effective?"
+          },
+          {
+            "at": 72.8,
+            "q": 2,
+            "id": "FILM-v005-FAC-B02",
+            "end": 109.96
+          },
+          {
+            "at": 109.96,
+            "q": 3,
+            "prompt": "Can you think of a time when you had to adapt your training during a session because learners needed something different than you expected?"
+          },
+          {
+            "at": 117.96,
+            "q": 3,
+            "id": "FILM-v005-FAC-B03",
+            "end": 156.56
+          },
+          {
+            "at": 156.56,
+            "q": 3,
+            "id": "FILM-v005-FAC-B04",
+            "end": 251.12
+          },
+          {
+            "at": 251.12,
+            "q": 4,
+            "prompt": "What's one thing you've learned about helping people learn in the workplace rather than a classroom?"
+          },
+          {
+            "at": 259.12,
+            "q": 4,
+            "id": "FILM-v005-FAC-B05",
+            "end": 293.48
+          }
+        ]
+      },
+      {
+        "path": "Videos/One_Educator_v005/TAE_FAC_ONE_EDUCATOR_v005_REVIEW_SOURCE_COLOUR_720p.mp4",
+        "seconds": 208.96,
+        "chapters": [
+          {
+            "at": 32.8,
+            "q": 1,
+            "prompt": "What's something you've learned about how adults learn that changed the way you train people?"
+          },
+          {
+            "at": 40.8,
+            "q": 1,
+            "id": "FILM-v005-FAC-B01",
+            "end": 66.6
+          },
+          {
+            "at": 66.6,
+            "q": 2,
+            "prompt": "What's one lesson you've learned about designing training that made your training more effective?"
+          },
+          {
+            "at": 72.8,
+            "q": 2,
+            "id": "FILM-v005-FAC-B02",
+            "end": 109.96
+          },
+          {
+            "at": 109.96,
+            "q": 3,
+            "prompt": "Can you think of a time when you had to adapt your training during a session because learners needed something different than you expected?"
+          },
+          {
+            "at": 117.96,
+            "q": 3,
+            "id": "FILM-v005-FAC-B03",
+            "end": 156.56
+          },
+          {
+            "at": 156.56,
+            "q": 4,
+            "prompt": "What's one thing you've learned about helping people learn in the workplace rather than a classroom?"
+          },
+          {
+            "at": 164.56,
+            "q": 4,
+            "id": "FILM-v005-FAC-B05",
+            "end": 198.92
+          }
+        ]
+      }
+    ],
+    "ONA": [
+      {
+        "path": "Videos/Approved_v005/TAE_ONA_v005_APPROVED_ASSEMBLY_SOURCE_COLOUR_720p.mp4",
+        "seconds": 313.48,
+        "chapters": [
+          {
+            "at": 32.8,
+            "q": 1,
+            "prompt": "What's something that surprised you about assessing learners online, and what did it teach you about quality assessment?"
+          },
+          {
+            "at": 40.8,
+            "q": 1,
+            "id": "FILM-v005-ONA-B01",
+            "end": 108.48
+          },
+          {
+            "at": 108.48,
+            "q": 2,
+            "prompt": "Can you think of a time when conducting an online assessment was more challenging than expected, and what helped you maintain a fair and effective assessment process?"
+          },
+          {
+            "at": 118.56,
+            "q": 2,
+            "id": "FILM-v005-ONA-B02",
+            "end": 191.6
+          },
+          {
+            "at": 191.6,
+            "q": 2,
+            "id": "FILM-v005-ONA-B03",
+            "end": 258.64
+          },
+          {
+            "at": 258.64,
+            "q": 2,
+            "id": "FILM-v005-ONA-B04",
+            "end": 303.44
+          }
+        ]
+      },
+      {
+        "path": "Videos/One_Educator_v005/TAE_ONA_ONE_EDUCATOR_v005_REVIEW_SOURCE_COLOUR_720p.mp4",
+        "seconds": 173.4,
+        "chapters": [
+          {
+            "at": 32.8,
+            "q": 1,
+            "prompt": "What's something that surprised you about assessing learners online, and what did it teach you about quality assessment?"
+          },
+          {
+            "at": 40.8,
+            "q": 1,
+            "id": "FILM-v005-ONA-B01",
+            "end": 108.48
+          },
+          {
+            "at": 108.48,
+            "q": 2,
+            "prompt": "Can you think of a time when conducting an online assessment was more challenging than expected, and what helped you maintain a fair and effective assessment process?"
+          },
+          {
+            "at": 118.56,
+            "q": 2,
+            "id": "FILM-v005-ONA-B04",
+            "end": 163.36
+          }
+        ]
+      }
+    ]
+  },
+  "answers": [
+    {
+      "id": "FILM-v005-VET-B01",
+      "kind": "film",
+      "teacher": "Martin Reftel",
+      "course": "VET",
+      "question": 1,
+      "source_id": "Rf8dfe6c33eba",
+      "current_selects": [
+        "VET-B01"
+      ],
+      "ranges": [
+        {
+          "start": 33.32,
+          "end": 103.6
+        }
+      ],
+      "starts": {
+        "multi": 45.28,
+        "single": 45.28
+      },
+      "source_in": 33.32,
+      "source_out": 103.6
+    },
+    {
+      "id": "FILM-v005-VET-B02",
+      "kind": "film",
+      "teacher": "Adam David",
+      "course": "VET",
+      "question": 2,
+      "source_id": "Re3a39b37f379",
+      "current_selects": [
+        "VET-B02",
+        "VET-B02_P2"
+      ],
+      "ranges": [
+        {
+          "start": 184.96,
+          "end": 237.52
+        },
+        {
+          "start": 284.12,
+          "end": 319.92
+        }
+      ],
+      "starts": {
+        "multi": 126.76
+      },
+      "source_in": 184.96,
+      "source_out": 319.92
+    },
+    {
+      "id": "FILM-v005-VET-B03",
+      "kind": "film",
+      "teacher": "Helen Rushby",
+      "course": "VET",
+      "question": 2,
+      "source_id": "Rf7cf5c8c6209",
+      "current_selects": [
+        "VET-B03"
+      ],
+      "ranges": [
+        {
+          "start": 368.36,
+          "end": 421.52
+        }
+      ],
+      "starts": {
+        "multi": 215.12,
+        "single": 126.76
+      },
+      "source_in": 368.36,
+      "source_out": 421.52
+    },
+    {
+      "id": "FILM-v005-OND-B01",
+      "kind": "film",
+      "teacher": "Nat Bates",
+      "course": "OND",
+      "question": 1,
+      "source_id": "R9b3ef20526a9",
+      "current_selects": [
+        "OND-B01"
+      ],
+      "ranges": [
+        {
+          "start": 19.0,
+          "end": 82.6
+        }
+      ],
+      "starts": {
+        "multi": 42.6
+      },
+      "source_in": 19.0,
+      "source_out": 82.6
+    },
+    {
+      "id": "FILM-v005-OND-B02",
+      "kind": "film",
+      "teacher": "Noor Sateh",
+      "course": "OND",
+      "question": 1,
+      "source_id": "R6d88202b61ac",
+      "current_selects": [
+        "OND-B02"
+      ],
+      "ranges": [
+        {
+          "start": 11.64,
+          "end": 82.88
+        }
+      ],
+      "starts": {
+        "multi": 106.2,
+        "single": 42.6
+      },
+      "source_in": 11.64,
+      "source_out": 82.88
+    },
+    {
+      "id": "FILM-v005-OND-B03",
+      "kind": "film",
+      "teacher": "Ben Eddie",
+      "course": "OND",
+      "question": 2,
+      "source_id": "R5d03ddc581b2",
+      "current_selects": [
+        "OND-B03"
+      ],
+      "ranges": [
+        {
+          "start": 245.32,
+          "end": 309.48
+        }
+      ],
+      "starts": {
+        "multi": 188.52
+      },
+      "source_in": 245.32,
+      "source_out": 309.48
+    },
+    {
+      "id": "FILM-v005-OND-B04",
+      "kind": "film",
+      "teacher": "Nat Bates",
+      "course": "OND",
+      "question": 2,
+      "source_id": "R9b3ef20526a9",
+      "current_selects": [
+        "OND-B04",
+        "OND-B04_P2",
+        "OND-B04_P3"
+      ],
+      "ranges": [
+        {
+          "start": 179.68,
+          "end": 197.04
+        },
+        {
+          "start": 218.8,
+          "end": 236.96
+        },
+        {
+          "start": 251.04,
+          "end": 294.36
+        }
+      ],
+      "starts": {
+        "multi": 252.68,
+        "single": 124.92
+      },
+      "source_in": 179.68,
+      "source_out": 294.36
+    },
+    {
+      "id": "FILM-v005-WSI-B01",
+      "kind": "film",
+      "teacher": "Bianca Alivizatos",
+      "course": "WSI",
+      "question": 1,
+      "source_id": "Rb102769519b6",
+      "current_selects": [
+        "WSI-B01"
+      ],
+      "ranges": [
+        {
+          "start": 186.32,
+          "end": 230.6
+        }
+      ],
+      "starts": {
+        "multi": 40.8,
+        "single": 40.8
+      },
+      "source_in": 186.32,
+      "source_out": 230.6
+    },
+    {
+      "id": "FILM-v005-WSI-B02",
+      "kind": "film",
+      "teacher": "Mick Kay",
+      "course": "WSI",
+      "question": 1,
+      "source_id": "R8f174974a52a",
+      "current_selects": [
+        "WSI-B02"
+      ],
+      "ranges": [
+        {
+          "start": 23.92,
+          "end": 58.72
+        }
+      ],
+      "starts": {
+        "multi": 85.08
+      },
+      "source_in": 23.92,
+      "source_out": 58.72
+    },
+    {
+      "id": "FILM-v005-WSI-B03",
+      "kind": "film",
+      "teacher": "Bianca Alivizatos",
+      "course": "WSI",
+      "question": 2,
+      "source_id": "Rc21a14481eb9",
+      "current_selects": [
+        "WSI-B03"
+      ],
+      "ranges": [
+        {
+          "start": 197.72,
+          "end": 268.72
+        }
+      ],
+      "starts": {
+        "multi": 127.88,
+        "single": 93.08
+      },
+      "source_in": 197.72,
+      "source_out": 268.72
+    },
+    {
+      "id": "FILM-v005-WSI-B04",
+      "kind": "film",
+      "teacher": "Mick Kay",
+      "course": "WSI",
+      "question": 3,
+      "source_id": "Rb54271ddc083",
+      "current_selects": [
+        "WSI-B04"
+      ],
+      "ranges": [
+        {
+          "start": 219.44,
+          "end": 251.68
+        }
+      ],
+      "starts": {
+        "multi": 206.88,
+        "single": 172.08
+      },
+      "source_in": 219.44,
+      "source_out": 251.68
+    },
+    {
+      "id": "FILM-v005-WSI-B05",
+      "kind": "film",
+      "teacher": "Marina Garbuio",
+      "course": "WSI",
+      "question": 3,
+      "source_id": "R904b093dee93",
+      "current_selects": [
+        "WSI-B05"
+      ],
+      "ranges": [
+        {
+          "start": 612.72,
+          "end": 648.8
+        }
+      ],
+      "starts": {
+        "multi": 239.12
+      },
+      "source_in": 612.72,
+      "source_out": 648.8
+    },
+    {
+      "id": "FILM-v005-WSI-B06",
+      "kind": "film",
+      "teacher": "Mick Kay",
+      "course": "WSI",
+      "question": 4,
+      "source_id": "Rb54271ddc083",
+      "current_selects": [
+        "WSI-B06"
+      ],
+      "ranges": [
+        {
+          "start": 312.92,
+          "end": 331.68
+        }
+      ],
+      "starts": {
+        "multi": 283.6
+      },
+      "source_in": 312.92,
+      "source_out": 331.68
+    },
+    {
+      "id": "FILM-v005-WSI-B07",
+      "kind": "film",
+      "teacher": "Bianca Alivizatos",
+      "course": "WSI",
+      "question": 4,
+      "source_id": "Rbd490d950060",
+      "current_selects": [
+        "WSI-B07"
+      ],
+      "ranges": [
+        {
+          "start": 120.4,
+          "end": 168.32
+        }
+      ],
+      "starts": {
+        "multi": 302.36,
+        "single": 212.72
+      },
+      "source_in": 120.4,
+      "source_out": 168.32
+    },
+    {
+      "id": "FILM-v005-WSI-B08",
+      "kind": "film",
+      "teacher": "Marina Garbuio",
+      "course": "WSI",
+      "question": 5,
+      "source_id": "R904b093dee93",
+      "current_selects": [
+        "WSI-B08"
+      ],
+      "ranges": [
+        {
+          "start": 353.0,
+          "end": 390.04
+        }
+      ],
+      "starts": {
+        "multi": 358.8,
+        "single": 269.16
+      },
+      "source_in": 353.0,
+      "source_out": 390.04
+    },
+    {
+      "id": "FILM-v005-ASS-B01",
+      "kind": "film",
+      "teacher": "Angela Marks Boulton",
+      "course": "ASS",
+      "question": 1,
+      "source_id": "R6b7a274a059b",
+      "current_selects": [
+        "ASS-B01"
+      ],
+      "ranges": [
+        {
+          "start": 98.88,
+          "end": 138.6
+        }
+      ],
+      "starts": {
+        "multi": 43.92,
+        "single": 43.92
+      },
+      "source_in": 98.88,
+      "source_out": 138.6
+    },
+    {
+      "id": "FILM-v005-ASS-B02",
+      "kind": "film",
+      "teacher": "Jordan Neale",
+      "course": "ASS",
+      "question": 2,
+      "source_id": "R1de22a8a085a",
+      "current_selects": [
+        "ASS-B02"
+      ],
+      "ranges": [
+        {
+          "start": 163.2,
+          "end": 190.48
+        }
+      ],
+      "starts": {
+        "multi": 92.24,
+        "single": 92.24
+      },
+      "source_in": 163.2,
+      "source_out": 190.48
+    },
+    {
+      "id": "FILM-v005-ASS-B03",
+      "kind": "film",
+      "teacher": "Angela Marks Boulton",
+      "course": "ASS",
+      "question": 2,
+      "source_id": "R6b7a274a059b",
+      "current_selects": [
+        "ASS-B03"
+      ],
+      "ranges": [
+        {
+          "start": 199.44,
+          "end": 245.0
+        }
+      ],
+      "starts": {
+        "multi": 119.52
+      },
+      "source_in": 199.44,
+      "source_out": 245.0
+    },
+    {
+      "id": "FILM-v005-ASS-B04",
+      "kind": "film",
+      "teacher": "Jordan Neale",
+      "course": "ASS",
+      "question": 3,
+      "source_id": "R1de22a8a085a",
+      "current_selects": [
+        "ASS-B04"
+      ],
+      "ranges": [
+        {
+          "start": 212.72,
+          "end": 241.68
+        }
+      ],
+      "starts": {
+        "multi": 174.08,
+        "single": 128.52
+      },
+      "source_in": 212.72,
+      "source_out": 241.68
+    },
+    {
+      "id": "FILM-v005-ASS-B05",
+      "kind": "film",
+      "teacher": "Malcolm Thomas",
+      "course": "ASS",
+      "question": 3,
+      "source_id": "R856a89f48f09",
+      "current_selects": [
+        "ASS-B05"
+      ],
+      "ranges": [
+        {
+          "start": 268.12,
+          "end": 310.0
+        }
+      ],
+      "starts": {
+        "multi": 203.04
+      },
+      "source_in": 268.12,
+      "source_out": 310.0
+    },
+    {
+      "id": "FILM-v005-ASS-B06",
+      "kind": "film",
+      "teacher": "Angela Marks Boulton",
+      "course": "ASS",
+      "question": 4,
+      "source_id": "R6b7a274a059b",
+      "current_selects": [
+        "ASS-B06"
+      ],
+      "ranges": [
+        {
+          "start": 454.16,
+          "end": 506.92
+        }
+      ],
+      "starts": {
+        "multi": 252.92,
+        "single": 165.48
+      },
+      "source_in": 454.16,
+      "source_out": 506.92
+    },
+    {
+      "id": "FILM-v005-FSK-B01",
+      "kind": "film",
+      "teacher": "David Noordhoff",
+      "course": "FSK",
+      "question": 1,
+      "source_id": "Rb1f085f16557",
+      "current_selects": [
+        "FSK-B01"
+      ],
+      "ranges": [
+        {
+          "start": 12.4,
+          "end": 57.56
+        }
+      ],
+      "starts": {
+        "multi": 42.68,
+        "single": 42.68
+      },
+      "source_in": 12.4,
+      "source_out": 57.56
+    },
+    {
+      "id": "FILM-v005-FSK-B02",
+      "kind": "film",
+      "teacher": "Allan Ivan Thomas",
+      "course": "FSK",
+      "question": 1,
+      "source_id": "Rd2652ed34b07",
+      "current_selects": [
+        "FSK-B02"
+      ],
+      "ranges": [
+        {
+          "start": 15.72,
+          "end": 67.2
+        }
+      ],
+      "starts": {
+        "multi": 87.84
+      },
+      "source_in": 15.72,
+      "source_out": 67.2
+    },
+    {
+      "id": "FILM-v005-FSK-B03",
+      "kind": "film",
+      "teacher": "Philip Pederson",
+      "course": "FSK",
+      "question": 2,
+      "source_id": "R6b989cebbe6d",
+      "current_selects": [
+        "FSK-B03"
+      ],
+      "ranges": [
+        {
+          "start": 332.48,
+          "end": 406.32
+        }
+      ],
+      "starts": {
+        "multi": 149.56,
+        "single": 98.08
+      },
+      "source_in": 332.48,
+      "source_out": 406.32
+    },
+    {
+      "id": "FILM-v005-FSK-B04",
+      "kind": "film",
+      "teacher": "Ned Jobson",
+      "course": "FSK",
+      "question": 2,
+      "source_id": "R3dc673cee7ec",
+      "current_selects": [
+        "FSK-B04",
+        "FSK-B04_CONT"
+      ],
+      "ranges": [
+        {
+          "start": 469.76,
+          "end": 490.2
+        },
+        {
+          "start": 522.84,
+          "end": 562.4
+        }
+      ],
+      "starts": {
+        "multi": 223.4
+      },
+      "source_in": 469.76,
+      "source_out": 562.4
+    },
+    {
+      "id": "FILM-v005-FAC-B01",
+      "kind": "film",
+      "teacher": "Vivi Hiew",
+      "course": "FAC",
+      "question": 1,
+      "source_id": "R4e9075e2d933",
+      "current_selects": [
+        "FAC-B01"
+      ],
+      "ranges": [
+        {
+          "start": 689.52,
+          "end": 715.32
+        }
+      ],
+      "starts": {
+        "multi": 40.8,
+        "single": 40.8
+      },
+      "source_in": 689.52,
+      "source_out": 715.32
+    },
+    {
+      "id": "FILM-v005-FAC-B02",
+      "kind": "film",
+      "teacher": "Vivi Hiew",
+      "course": "FAC",
+      "question": 2,
+      "source_id": "R4e9075e2d933",
+      "current_selects": [
+        "FAC-B02"
+      ],
+      "ranges": [
+        {
+          "start": 124.04,
+          "end": 161.2
+        }
+      ],
+      "starts": {
+        "multi": 72.8,
+        "single": 72.8
+      },
+      "source_in": 124.04,
+      "source_out": 161.2
+    },
+    {
+      "id": "FILM-v005-FAC-B03",
+      "kind": "film",
+      "teacher": "Vivi Hiew",
+      "course": "FAC",
+      "question": 3,
+      "source_id": "R4e9075e2d933",
+      "current_selects": [
+        "FAC-B03"
+      ],
+      "ranges": [
+        {
+          "start": 255.24,
+          "end": 293.84
+        }
+      ],
+      "starts": {
+        "multi": 117.96,
+        "single": 117.96
+      },
+      "source_in": 255.24,
+      "source_out": 293.84
+    },
+    {
+      "id": "FILM-v005-FAC-B04",
+      "kind": "film",
+      "teacher": "Vivian Cao",
+      "course": "FAC",
+      "question": 3,
+      "source_id": "R2c738f24530f",
+      "current_selects": [
+        "FAC-B04"
+      ],
+      "ranges": [
+        {
+          "start": 228.48,
+          "end": 323.04
+        }
+      ],
+      "starts": {
+        "multi": 156.56
+      },
+      "source_in": 228.48,
+      "source_out": 323.04
+    },
+    {
+      "id": "FILM-v005-FAC-B05",
+      "kind": "film",
+      "teacher": "Vivi Hiew",
+      "course": "FAC",
+      "question": 4,
+      "source_id": "R4e9075e2d933",
+      "current_selects": [
+        "FAC-B05"
+      ],
+      "ranges": [
+        {
+          "start": 558.8,
+          "end": 593.16
+        }
+      ],
+      "starts": {
+        "multi": 259.12,
+        "single": 164.56
+      },
+      "source_in": 558.8,
+      "source_out": 593.16
+    },
+    {
+      "id": "FILM-v005-ONA-B01",
+      "kind": "film",
+      "teacher": "Andy Barimah",
+      "course": "ONA",
+      "question": 1,
+      "source_id": "R5aba00da8076",
+      "current_selects": [
+        "ONA-B01"
+      ],
+      "ranges": [
+        {
+          "start": 297.8,
+          "end": 365.48
+        }
+      ],
+      "starts": {
+        "multi": 40.8,
+        "single": 40.8
+      },
+      "source_in": 297.8,
+      "source_out": 365.48
+    },
+    {
+      "id": "FILM-v005-ONA-B02",
+      "kind": "film",
+      "teacher": "Andy Barimah",
+      "course": "ONA",
+      "question": 2,
+      "source_id": "R5aba00da8076",
+      "current_selects": [
+        "ONA-B02"
+      ],
+      "ranges": [
+        {
+          "start": 133.52,
+          "end": 206.56
+        }
+      ],
+      "starts": {
+        "multi": 118.56
+      },
+      "source_in": 133.52,
+      "source_out": 206.56
+    },
+    {
+      "id": "FILM-v005-ONA-B03",
+      "kind": "film",
+      "teacher": "Paul Bozic",
+      "course": "ONA",
+      "question": 2,
+      "source_id": "R1d6f6aedd6e9",
+      "current_selects": [
+        "ONA-B03"
+      ],
+      "ranges": [
+        {
+          "start": 475.32,
+          "end": 542.36
+        }
+      ],
+      "starts": {
+        "multi": 191.6
+      },
+      "source_in": 475.32,
+      "source_out": 542.36
+    },
+    {
+      "id": "FILM-v005-ONA-B04",
+      "kind": "film",
+      "teacher": "Shamini Salvanathan",
+      "course": "ONA",
+      "question": 2,
+      "source_id": "R83b100100077",
+      "current_selects": [
+        "ONA-B04"
+      ],
+      "ranges": [
+        {
+          "start": 276.64,
+          "end": 321.44
+        }
+      ],
+      "starts": {
+        "multi": 258.64,
+        "single": 118.56
+      },
+      "source_in": 276.64,
+      "source_out": 321.44
+    }
+  ]
+}

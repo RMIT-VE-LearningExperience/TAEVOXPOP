@@ -6,12 +6,14 @@ Review educator answers by course and question, audition source audio, and recor
 
 ## Watch the v005 films
 
-The [Videos folder](Videos) contains both sets of 720p review films from 14 December 2026. Download or clone the repository, then open `Videos/index.html` in a browser. You can also choose **Compare v005 videos** in the local reviewer to open the selected course in a separate tab. Keep the relative folder structure for chapter playback.
+The [Videos folder](Videos) contains both sets of 720p review films from 14 December 2026. Download or clone the repository, then open `Videos/index.html` in a browser. The main index opens the same video reviewer. Choose a course, then a question or educator. Use **Replay ending** for the final 14 seconds, or **Add time** to mark a trim in the notes. The player pauses after each answer by default. Keep the relative folder structure for chapter playback.
 
 - [Multi-educator films](Videos/Approved_v005) include all 21 teachers across 34 responses.
 - [One educator per question](Videos/One_Educator_v005) covers the same 21 questions with 14 teachers.
 
-The films use source colour and provisional lower thirds. They have playback controls and chapter jumps. Record choices in the original reviewer, where the 11 December excerpt IDs and their timings stay fixed so that earlier feedback still refers to the same passages.
+These 720p proofs use source colour and three-line animated RMIT credits. Set a decision once for each video answer. Switching cuts keeps the same answer and relative time where possible, otherwise it jumps to the matching question. Use **Source audio & transcripts** for the original catalogue and Word guide IDs. Those older decisions remain separate.
+
+The 34 video answers use stable FILM-v005 IDs. The JSON and CSV exports include each selected source range and the start in each applicable cut. A local HTML file saves in its browser. Use a private shared link on a host running this build to sync video decisions. A GitHub push does not update the Firebase website.
 
 ## Review
 

@@ -43,7 +43,7 @@
     if (!input || input.schema !== SCHEMA || !Array.isArray(input.choices)) throw new Error('Choose a TAE review JSON exported by this reviewer.');
     if (input.choices.length > 10000) throw new Error('This review file contains too many entries.');
     const custom = (input.custom_passages || []).filter(a => validCustom(a, data)).map(a => ({...a,teacher:data.sources.find(s=>s.id===a.source_id).teacher}));
-    const known = new Set([...data.answers, ...custom].map(a => a.id));
+    const known = new Set([...data.answers, ...(data.films?.answers||[]), ...custom].map(a => a.id));
     const choices = Object.create(null); let ignored = 0;
     for (const item of input.choices) {
       if (!item || !known.has(item.answer_id) || !DECISIONS.includes(item.decision) ||
@@ -74,21 +74,26 @@
   const expandedAnswers=new Set();
   const $ = id => document.getElementById(id);
   const allAnswers = () => [...data.answers, ...state.custom];
-  const answerById = id => allAnswers().find(a => a.id === id);
+  const films=data.films?.answers||[];
+  const answerById = id => films.find(a=>a.id===id)||allAnswers().find(a => a.id === id);
+  let cinema;
+  function filmReference(a){
+    return a?.kind==='film'?{film_project_sha256:data.films.project_sha256,film_starts:a.starts,source_ranges:a.ranges}:{};
+  }
   function changedChoices() { return Object.entries(state.choices).filter(([,r]) => r.decision !== 'unreviewed' || r.notes.trim()); }
-  function exportData() {
-    const records = changedChoices().map(([id,r]) => {
+  function exportData(backup=false) {
+    const records = (backup?Object.entries(state.choices):changedChoices()).map(([id,r]) => {
       const a=answerById(id), s=a ? sources.get(a.source_id) : null;
       return {answer_id:id, ...r, course:a?.course, question:a?.question, teacher:a?.teacher,
         kind:a?.kind, source:s?.relative_path, source_in:a?.source_in, source_out:a?.source_out,
-        current_selects:a?.current_selects || []};
+        ...filmReference(a), current_selects:a?.current_selects || []};
     });
     return {schema:SCHEMA, catalogue_id:data.catalogue_id, project_version:data.project_version,review_session_id:reviewId,
       project_sha256:data.project_sha256, reviewer:state.reviewer, exported_at:new Date().toISOString(),
       custom_passages:state.custom, choices:records};
   }
   function save() {
-    try { localStorage.setItem(storageKey, JSON.stringify(exportData())); storageWorks=true; }
+    try { localStorage.setItem(storageKey, JSON.stringify(exportData(true))); storageWorks=true; }
     catch (_) { storageWorks=false; }
     updateSaveStatus();
     updateSummary();
@@ -113,6 +118,7 @@
     toastTimer=setTimeout(() => { $('toast').hidden=true; },6500);
   }
   function updateSummary() {
+    if(cinema?.update())return;
     const course=data.courses.find(c=>c.code===state.course);
     const takes=allAnswers().filter(a=>a.course===state.course && a.kind!=='current');
     const marked=takes.filter(a=>(state.choices[a.id]?.decision || 'unreviewed')!=='unreviewed').length;
@@ -130,7 +136,7 @@
     $('take-count').textContent=allAnswers().filter(a=>a.course===state.course && a.kind!=='current').length;
     $('current-count').textContent=data.answers.filter(a=>a.course===state.course && a.kind==='current').length;
     $('recording-count').textContent=data.sources.filter(s=>s.course===state.course).length;
-    updateSummary();renderResults();
+    cinema?.load();updateSummary();renderResults();
   }
   function decisionHTML(a) {
     const review=state.choices[a.id] || {decision:'unreviewed',notes:''};
@@ -177,7 +183,7 @@
       applyReadOnly();
       return;
     }
-    $('scope-note').textContent=state.view==='current'?'Source excerpts from 11 December. Open Compare v005 videos for the 14 December edits. You can comment on these separately from the longer takes.':'Compare draft takes under each question. “Includes v005” identifies takes containing an excerpt already used. Boundaries are approximate; some takes include restarts or interviewer comments. Complete recordings remain available.';
+    $('scope-note').textContent=state.view==='current'?'Source excerpts from 11 December. Select Watch videos for the 14 December edits. You can comment on these separately from the longer takes.':'Compare draft takes under each question. “Includes v005” identifies takes containing an excerpt already used. Boundaries are approximate; some takes include restarts or interviewer comments. Complete recordings remain available.';
     const answers=filterAnswers(allAnswers(),state,state.choices);
     const questions=course.questions.filter(q=>answers.some(a=>a.question===q.number));
     $('question-jumps').innerHTML=questions.map(q=>'<a href="#question-'+course.code+'-'+q.number+'">Question '+q.number+'</a>').join('');
@@ -190,8 +196,8 @@
     if(readOnly||finishing)return;
     if(!answerById(id)) return;
     state.choices[id]={decision:'unreviewed',notes:'',...state.choices[id],...patch,updated_at:new Date().toISOString()};
-    save();
     if(saveQueue){saveQueue.enqueue(id,cloudChoice(id,state.choices[id]));scheduleSync();}
+    save();
     const row=$('answer-'+id);
     if(row) row.querySelectorAll('.choice').forEach(label=>label.classList.toggle('active',Boolean(label.querySelector('input')?.checked)));
   }
@@ -236,11 +242,11 @@
     toast('Review file downloaded. Share it with the designer when you are ready.');
   }
   function exportCSV() {
-    const rows=[['Answer ID','Course','Question','Teacher','Source file','Source in','Source out','Decision','Notes','Current select IDs','Reviewer']];
-    for(const r of exportData().choices)rows.push([r.answer_id,r.course,r.question,r.teacher,r.source,clock(r.source_in,true),clock(r.source_out,true),LABELS[r.decision],r.notes,r.current_selects.join('; '),state.reviewer]);
+    const rows=[['Answer ID','Course','Question','Teacher','Source file','Source in','Source out','Decision','Notes','Current select IDs','Reviewer','Multi start','Single start','Selected source ranges']];
+    for(const r of exportData().choices)rows.push([r.answer_id,r.course,r.question,r.teacher,r.source,clock(r.source_in,true),clock(r.source_out,true),LABELS[r.decision],r.notes,r.current_selects.join('; '),state.reviewer,r.film_starts?clock(r.film_starts.multi,true):'',r.film_starts?.single!=null?clock(r.film_starts.single,true):'',r.source_ranges?.map(p=>clock(p.start,true)+'–'+clock(p.end,true)).join(' / ')||'']);
     return '\ufeff'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n');
   }
-  function showDialog(id){const d=$(id);if(d.showModal)d.showModal();else d.setAttribute('open','');}
+  function showDialog(id){cinema?.pause();const d=$(id);if(d.showModal)d.showModal();else d.setAttribute('open','');}
   function closeDialog(d){if(d.close)d.close();else d.removeAttribute('open');}
   function openPassage(id){
     const s=sources.get(id);$('passage-form').reset();$('passage-source-id').value=id;
@@ -311,6 +317,7 @@
     state.custom.push(a);setChoice(a.id,{decision:'maybe',notes:$('passage-notes').value});state.view='takes';state.teacher='';state.search='';state.decision='';$('search').value='';$('decision-filter').value='';closeDialog($('passage-dialog'));renderCourse();$('answer-'+a.id)?.scrollIntoView({block:'center'});toast('Passage added. It will be included in your exported choices.');
   });
   function applyReadOnly(){
+    cinema?.lock();
     document.body.classList.toggle('view-only',readOnly);
     document.querySelectorAll('[data-choice],[data-notes],[data-reset],[data-add-passage]').forEach(el=>{el.disabled=readOnly||finishing;});
     $('reviewer').disabled=readOnly||finishing;
@@ -326,7 +333,7 @@
   function cloudChoice(id,r){
     const a=answerById(id),source=sources.get(a.source_id);
     return {...r,source_ref:{teacher:a.teacher,course:a.course,question:a.question,source:source.relative_path,
-      source_in:a.source_in,source_out:a.source_out,current_selects:a.current_selects||[]}};
+      source_in:a.source_in,source_out:a.source_out,...filmReference(a),current_selects:a.current_selects||[]}};
   }
   function scheduleSync(){clearTimeout(syncTimer);syncTimer=setTimeout(()=>saveQueue?.flush().catch(()=>{}),750);}
   function cloudMessage(message){cloudStatus=message;updateSaveStatus();}
@@ -340,14 +347,15 @@
   }
   function renderDecisionSummary(){
     const kind=$('summary-scope').value==='current'?'current':'take';
-    const answers=allAnswers().filter(a=>kind==='current'?a.kind==='current':a.kind!=='current');
+    const filmScope=$('summary-scope').value==='film';
+    const answers=filmScope?films:allAnswers().filter(a=>kind==='current'?a.kind==='current':a.kind!=='current');
     const rows=data.courses.map(c=>{
       const n=window.TAEShared.counts(answers,state.choices,c.code);
       return '<tr><th scope="row">'+c.code+'</th><td>'+n.keep+'</td><td>'+n.maybe+'</td><td>'+n['leave-out']+'</td><td>'+n.unreviewed+'</td></tr>';
     }).join('');
-    const kept=answers.filter(a=>state.choices[a.id]?.decision==='keep');
-    $('decision-summary').innerHTML='<table class="summary-table"><thead><tr><th>Course</th><th>Keep</th><th>Maybe</th><th>Leave out</th><th>Not reviewed</th></tr></thead><tbody>'+rows+'</tbody></table><h3>Answers to keep</h3>'+
-      (kept.length?kept.map(a=>'<div class="kept-answer"><button type="button" data-open-answer="'+a.id+'">'+escapeHTML(a.course+' · Q'+a.question+' · '+a.teacher)+' · '+clock(a.source_in,true)+'–'+clock(a.source_out,true)+'</button><p>'+escapeHTML(state.choices[a.id].notes||'No notes')+'</p></div>').join(''):'<p>No answers marked Keep in this view yet.</p>');
+    const kept=answers.filter(a=>filmScope?(state.choices[a.id]&&(state.choices[a.id].decision!=='unreviewed'||state.choices[a.id].notes.trim())):state.choices[a.id]?.decision==='keep');
+    $('decision-summary').innerHTML='<table class="summary-table"><thead><tr><th>Course</th><th>Keep</th><th>Maybe</th><th>Leave out</th><th>Not reviewed</th></tr></thead><tbody>'+rows+'</tbody></table><h3>'+(filmScope?'Video decisions and notes':'Answers to keep')+'</h3>'+
+      (kept.length?kept.map(a=>'<div class="kept-answer"><button type="button" data-open-answer="'+a.id+'">'+escapeHTML(a.course+' · Q'+a.question+' · '+a.teacher)+' · '+(filmScope?LABELS[state.choices[a.id].decision]:clock(a.source_in,true)+'–'+clock(a.source_out,true))+'</button><p>'+escapeHTML(state.choices[a.id].notes||'No notes')+'</p></div>').join(''):'<p>No matching decisions yet.</p>');
     const n=window.TAEShared.counts(answers,state.choices);
     $('completion-status').textContent=sharedValue?.status==='completed'?'Review complete. Saved choices remain visible in the viewing link.':n.unreviewed+' entries in this view have no decision yet. You can finish with some entries left unreviewed.';
   }
@@ -359,7 +367,7 @@
         sharedValue=value;readOnly=meta.readOnly;
         const custom=(value.customPassages||[]).filter(a=>validCustom(a,data)).map(a=>({...a,teacher:sources.get(a.source_id).teacher}));
         for(const a of custom)if(!answerById(a.id))state.custom.push(a);
-        const known=new Set(allAnswers().map(a=>a.id));const remote=Object.create(null);
+        const known=new Set([...allAnswers(),...films].map(a=>a.id));const remote=Object.create(null);
         for(const [id,r] of Object.entries(value.choices||{}))if(known.has(id)&&r&&DECISIONS.includes(r.decision)&&typeof r.notes==='string'&&r.notes.length<=5000&&Number.isFinite(Date.parse(r.updated_at)))remote[id]=r;
         const recoverOwnBackup=!dashboard&&value.writerUid===getCloud().uid;
         state.choices=window.TAEShared.mergeChoices(state.choices,remote,new Set(saveQueue?.pending.keys()||[]),readOnly&&!recoverOwnBackup);
@@ -401,7 +409,7 @@
     const copy=e.target.closest('[data-copy-link]');
     if(copy){const input=$(copy.dataset.copyLink);try{await navigator.clipboard.writeText(input.value);toast('Link copied.');}catch(_){input.focus();input.select();toast('Select and copy this link.');}}
     const open=e.target.closest('[data-open-answer]');
-    if(open){const a=answerById(open.dataset.openAnswer);state.course=a.course;state.view=a.kind==='current'?'current':'takes';state.teacher='';state.search='';state.decision='';$('search').value='';$('decision-filter').value='';closeDialog($('summary-dialog'));renderCourse();$('answer-'+a.id)?.scrollIntoView({block:'center'});}
+    if(open){const a=answerById(open.dataset.openAnswer);if(a.kind==='film'){closeDialog($('summary-dialog'));cinema.open(a);return;}cinema?.mode(false);state.course=a.course;state.view=a.kind==='current'?'current':'takes';state.teacher='';state.search='';state.decision='';$('search').value='';$('decision-filter').value='';closeDialog($('summary-dialog'));renderCourse();$('answer-'+a.id)?.scrollIntoView({block:'center'});}
   });
   $('start-review-button').addEventListener('click',async()=>{$('start-review-button').disabled=true;await connectShared('reviewer');$('start-review-button').disabled=false;});
   $('summary-button').addEventListener('click',()=>{renderDecisionSummary();showDialog('summary-dialog');});
@@ -418,11 +426,15 @@
   });
   window.addEventListener('online',()=>saveQueue?.flush().catch(()=>{}));
   window.addEventListener('beforeunload',e=>{if(saveQueue?.pending.size){e.preventDefault();e.returnValue='';}});
-  load();renderCourse();
+  load();
+  if(window.mountFilms && films.length){
+    cinema=window.mountFilms({$,state,data,clock,answerById,escapeHTML,LABELS,sources,setChoice,renderCourse,updateSummary,pauseAudio,blocked:()=>readOnly||finishing});
+  }
+  renderCourse();
   // Deep links from Word or a shared answer ID, without depending on a server.
   if(location.hash.startsWith('#answer=')){
     const id=decodeURIComponent(location.hash.slice(8)),a=answerById(id);
-    if(a){state.course=a.course;state.view=a.kind==='current'?'current':'takes';renderCourse();setTimeout(()=>$('answer-'+id)?.scrollIntoView({block:'center'}),100);}
+    if(a?.kind==='film')cinema?.open(a);else if(a){cinema?.mode(false);state.course=a.course;state.view=a.kind==='current'?'current':'takes';renderCourse();setTimeout(()=>$('answer-'+id)?.scrollIntoView({block:'center'}),100);}
   }
   window.TAEReview={core,state,data,exportData,exportCSV,renderCourse,renderResults,setChoice};
   if(reviewId)connectShared(dashboard?'dashboard':'preview');
