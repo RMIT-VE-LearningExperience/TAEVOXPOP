@@ -81,6 +81,7 @@ async function main(){
     app.click('#portrait-dialog [data-close-dialog]');
     assert.ok(!app.document.getElementById('portrait-dialog').hasAttribute('open'));
     assert.equal(app.document.getElementById('word-guide').getAttribute('href'),course.word_file);
+    assert.equal(app.document.getElementById('video-review').getAttribute('href'),'Videos/index.html#'+course.code);
     app.click('[data-view="current"]');
     assert.equal(app.document.querySelectorAll('.answer').length,app.api.data.answers.filter(a=>a.course===course.code&&a.kind==='current').length);
     checkPortraits('.answer',sourceForAnswer);

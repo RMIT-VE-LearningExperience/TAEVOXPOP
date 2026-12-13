@@ -14,7 +14,7 @@
   <div class="project-label">TAE Vox Pops</div>
   <nav id="courses" aria-label="Choose a course"></nav>
   <div class="side-bottom">
-    <p>Content review<br><span>v005 snapshot · 11 Dec 2026</span></p>
+    <p>Source catalogue<br><span>v005 snapshot · 11 Dec 2026</span></p>
     <button id="help-button" class="quiet" type="button">How to use this review</button>
   </div>
 </aside>
@@ -35,11 +35,14 @@
     <div id="shared-banner" class="shared-banner" hidden><p id="shared-description"></p><button id="start-review-button" class="primary" type="button" hidden>Start Rebecca’s review</button></div>
     <div class="course-heading">
       <div><div id="course-code" class="eyebrow"></div><h1 id="course-title"></h1><p id="course-summary"></p></div>
-      <a id="word-guide" class="text-link" download>Editable Word guide <span aria-hidden="true">↗</span></a>
+      <div class="course-resources">
+        <a id="video-review" class="text-link" href="Videos/index.html" target="_blank" rel="noopener noreferrer">Compare v005 videos <span aria-hidden="true">↗</span></a>
+        <a id="word-guide" class="text-link" download>Editable Word guide <span aria-hidden="true">↓</span></a>
+      </div>
     </div>
     <div class="review-tabs" role="tablist" aria-label="Review material">
       <button type="button" role="tab" id="tab-takes" data-view="takes" aria-controls="results" aria-selected="true">Draft takes <span id="take-count"></span></button>
-      <button type="button" role="tab" id="tab-current" data-view="current" aria-controls="results" aria-selected="false">Current v005 excerpts <span id="current-count"></span></button>
+      <button type="button" role="tab" id="tab-current" data-view="current" aria-controls="results" aria-selected="false">11 Dec v005 excerpts <span id="current-count"></span></button>
       <button type="button" role="tab" id="tab-recordings" data-view="recordings" aria-controls="results" aria-selected="false">Complete recordings <span id="recording-count"></span></button>
     </div>
     <div class="filters">
@@ -70,9 +73,9 @@
 </dialog>
 <dialog id="help-dialog" aria-labelledby="help-title">
   <div class="dialog-top"><h2 id="help-title">Reviewing the answers</h2><button type="button" data-close-dialog class="icon-button" aria-label="Close help">×</button></div>
-  <ol><li>Open your review link and choose Start review. Choose a course and compare takes under each question.</li><li>Use <strong>Listen</strong>, <strong>Pause</strong> and <strong>Resume</strong> to check a take. Current v005 excerpts shows what is already selected.</li><li>Mark Keep, Maybe or Leave out and add notes. The save status confirms when your decisions have reached the shared review.</li><li>For other ideas, open Complete recordings and add a passage with your own source times.</li><li>Check Decisions, then Finish review. The designer can see saved choices through their viewing link without a file being sent.</li></ol>
+  <ol><li>Open your review link and choose Start review. Choose a course and compare takes under each question.</li><li>Use <strong>Listen</strong>, <strong>Pause</strong> and <strong>Resume</strong> to check a take. The 11 Dec v005 excerpts tab preserves earlier selections. Use Compare v005 videos for the latest edits.</li><li>Mark Keep, Maybe or Leave out and add notes. The save status confirms when your decisions have reached the shared review.</li><li>For other ideas, open Complete recordings and add a passage with your own source times.</li><li>Check Decisions, then Finish review. The designer can see saved choices through their viewing link without a file being sent.</li></ol>
   <p>Word guides use the same take IDs. Word edits and browser choices are separate; they do not sync automatically.</p>
-  <p>All audio and Word guides are included. When using a downloaded copy, keep Review_Media and Documents beside the HTML. Shared saving needs an internet connection; offline changes stay in the browser until they can sync.</p>
+  <p>All audio and Word guides are included. When using a downloaded copy, keep Review_Media, Transcripts, Thumbnails, Documents and Videos beside the HTML. Shared saving needs an internet connection; offline changes stay in the browser until they can sync.</p>
   <label class="file-connect">Audio files are elsewhere? <input id="audio-files" type="file" accept="audio/*" multiple></label>
 </dialog>
 <dialog id="share-dialog" aria-labelledby="share-title">
@@ -84,7 +87,7 @@
 </dialog>
 <dialog id="summary-dialog" aria-labelledby="summary-title">
   <div class="dialog-top"><h2 id="summary-title">Review decisions</h2><button type="button" data-close-dialog class="icon-button" aria-label="Close review decisions">×</button></div>
-  <label>Show decisions for<select id="summary-scope"><option value="takes">Draft takes</option><option value="current">Current v005 excerpts</option></select></label>
+  <label>Show decisions for<select id="summary-scope"><option value="takes">Draft takes</option><option value="current">11 Dec v005 excerpts</option></select></label>
   <div id="decision-summary"></div><p id="completion-status" role="status"></p>
   <button id="confirm-finish" class="primary" type="button" hidden>Mark review complete</button>
 </dialog>

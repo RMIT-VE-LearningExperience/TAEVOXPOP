@@ -4,6 +4,15 @@ Review educator answers by course and question, audition source audio, and recor
 
 **Live app:** https://taevoxpop-rmit.web.app/
 
+## Watch the v005 films
+
+The [Videos folder](Videos) contains both sets of 720p review films from 14 December 2026. Download or clone the repository, then open `Videos/index.html` in a browser. You can also choose **Compare v005 videos** in the local reviewer to open the selected course in a separate tab. Keep the relative folder structure for chapter playback.
+
+- [Multi-educator films](Videos/Approved_v005) include all 21 teachers across 34 responses.
+- [One educator per question](Videos/One_Educator_v005) covers the same 21 questions with 14 teachers.
+
+The films use source colour and provisional lower thirds. They have playback controls and chapter jumps. Record choices in the original reviewer, where the 11 December excerpt IDs and their timings stay fixed so that earlier feedback still refers to the same passages.
+
 ## Review
 
 1. Open the app and choose **Create shared review**.
@@ -22,13 +31,13 @@ The first browser that starts a reviewer link becomes its writer. Other browsers
 - Seven editable Word guides in `Documents`, with matching take IDs.
 - Self-contained `index.html`, source code, pinned software dependencies and tests. No remote fonts or CDN scripts are required.
 
-The original MOV files and Premiere project are not runtime dependencies and are not copied into this repository. Transcripts and take boundaries are drafts, not speaker-diarised quotations or approved edit points. Audition audio is unenhanced source audio. The Word guides are static snapshots; edits made in Word do not automatically update the shared review. Current video exports remain a separate production task.
+The original MOV files and Premiere project are not runtime dependencies and are not copied into this repository. Transcripts and take boundaries are drafts, not speaker-diarised quotations or approved edit points. Audition audio is unenhanced source audio. The Word guides are static snapshots; edits made in Word do not automatically update the shared review.
 
 The owner explicitly approved publishing the reviewer, transcripts, audio and Word guides in this public repository. Feedback session links and authentication credentials are not committed. Firebase web configuration is public application configuration; access is enforced by Firebase Authentication and `firestore.rules`.
 
 ## Run locally
 
-Open `index.html` directly for local/offline review, keeping `Review_Media`, `Transcripts`, `Documents` and `Thumbnails` alongside it. Shared saving requires internet access. System fonts are used; Museo is not required for the app.
+Open `index.html` directly for local/offline review, keeping `Review_Media`, `Transcripts`, `Documents`, `Thumbnails` and `Videos` alongside it. Shared saving requires internet access. System fonts are used; Museo is not required for the app.
 
 For development, use **Node 24.12 or later**:
 

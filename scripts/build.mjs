@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import {constants} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {build} from 'esbuild';
@@ -21,4 +22,24 @@ const dist=path.join(root,'dist');await fs.rm(dist,{recursive:true,force:true});
 for(const name of ['index.html','TAE_Review.html','Review_Media','Transcripts','Documents','Thumbnails','data']){
   await fs.cp(path.join(root,name),path.join(dist,name),{recursive:true});
 }
+// Ship only the two review cuts, their posters and playback pages.
+const pages=['Approved_v005','One_Educator_v005'];
+const copyVideoFile=async rel=>{
+  const src=path.join(root,'Videos',rel), target=path.join(dist,'Videos',rel);
+  await fs.mkdir(path.dirname(target),{recursive:true});
+  await fs.copyFile(src,target,constants.COPYFILE_FICLONE);
+};
+await copyVideoFile('index.html');
+for(const folder of pages){
+  const page=await read('Videos/'+folder+'/index.html');
+  await copyVideoFile(folder+'/index.html');
+  for(const {code} of data.courses){
+    const suffix=folder===pages[0]?'v005_APPROVED_ASSEMBLY':'ONE_EDUCATOR_v005_REVIEW';
+    for(const name of [code+'_poster.jpg','TAE_'+code+'_'+suffix+'_SOURCE_COLOUR_720p.mp4']){
+      if(!page.includes('"'+name+'"'))throw Error('Missing video page reference: '+name);
+      await copyVideoFile(folder+'/'+name);
+    }
+  }
+}
+console.log('Included 14 v005 review videos and posters.');
 console.log('Built self-contained index.html with all 41 audio/transcript links, 21 source-matched portrait thumbnails and seven Word guide links verified.');

@@ -17,3 +17,8 @@ dialog{border:1px solid var(--line);border-radius:7px;max-width:620px;width:calc
 .portrait-button{display:block;width:100%;max-width:176px;margin:0 0 14px;padding:0;border-radius:4px;overflow:hidden}.educator-photo{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:4px;background:var(--surface)}.portrait-button:hover{box-shadow:0 0 0 2px var(--navy)}.recording-identity{display:flex;align-items:center;gap:16px;min-width:0}.recording-identity>.educator-photo{width:80px;flex:0 0 80px}.recording-identity>div{min-width:0}#portrait-image{display:block;width:100%;height:auto;border-radius:4px}.portrait-caption{font-size:11px;color:var(--muted);overflow-wrap:anywhere;margin:12px 0 0}@media(max-width:480px){.answer-meta .portrait-button{flex-basis:88px}.educator-details{display:block}.answer-meta .listen{margin-top:10px}.recording-identity{gap:12px}}
 
 .credit-note{font-size:11px;color:#7a3c06;line-height:1.45;margin:6px 0 9px}.recording summary .credit-note{color:#7a3c06}
+
+.course-resources{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;justify-content:flex-end}
+.course-resources .text-link{margin-top:0}
+@media(max-width:760px){.course-resources{justify-content:flex-start;margin-top:12px}}
+@media print{.course-resources{display:none}}

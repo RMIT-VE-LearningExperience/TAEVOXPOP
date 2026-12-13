@@ -124,6 +124,7 @@
     $('course-code').textContent=course.code;
     $('course-title').textContent=course.title;
     $('word-guide').href=course.word_file;
+    $('video-review').href='Videos/index.html#'+course.code;
     $('teacher').innerHTML='<option value="">All teachers</option>'+course.teachers.map(t=>'<option value="'+escapeHTML(t)+'">'+escapeHTML(t)+'</option>').join('');
     $('teacher').value=state.teacher;
     $('take-count').textContent=allAnswers().filter(a=>a.course===state.course && a.kind!=='current').length;
@@ -176,7 +177,7 @@
       applyReadOnly();
       return;
     }
-    $('scope-note').textContent=state.view==='current'?'Exact source excerpts used in the v005 snapshot. You can comment on these separately from the longer takes.':'Compare draft takes under each question. “Includes v005” identifies takes containing an excerpt already used. Boundaries are approximate; some takes include restarts or interviewer comments. Complete recordings remain available.';
+    $('scope-note').textContent=state.view==='current'?'Source excerpts from 11 December. Open Compare v005 videos for the 14 December edits. You can comment on these separately from the longer takes.':'Compare draft takes under each question. “Includes v005” identifies takes containing an excerpt already used. Boundaries are approximate; some takes include restarts or interviewer comments. Complete recordings remain available.';
     const answers=filterAnswers(allAnswers(),state,state.choices);
     const questions=course.questions.filter(q=>answers.some(a=>a.question===q.number));
     $('question-jumps').innerHTML=questions.map(q=>'<a href="#question-'+course.code+'-'+q.number+'">Question '+q.number+'</a>').join('');

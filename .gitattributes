@@ -2,3 +2,5 @@
 index.html linguist-generated=true whitespace=-blank-at-eol
 Review_Media/*.mp3 binary
 Documents/*.docx binary
+Videos/**/*.mp4 binary -delta
+Videos/**/*.jpg binary
