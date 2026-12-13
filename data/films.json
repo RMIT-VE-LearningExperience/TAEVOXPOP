@@ -1,10 +1,10 @@
 {
-  "project_sha256": "73b3b4f688706c0ef5a59459fb31b3501355b2e59d3cd749eac71759ffb1c769",
+  "project_sha256": "10627369b3d54dd192ba7fd14aa3c2017e1f6a18a52ff6beb37bb7dbff35e2d7",
   "courses": {
     "VET": [
       {
         "path": "Videos/Approved_v005/TAE_VET_v005_APPROVED_ASSEMBLY_SOURCE_COLOUR_720p.mp4",
-        "seconds": 278.32,
+        "seconds": 269.68,
         "chapters": [
           {
             "at": 32.8,
@@ -26,13 +26,13 @@
             "at": 126.76,
             "q": 2,
             "id": "FILM-v005-VET-B02",
-            "end": 215.12
+            "end": 206.48
           },
           {
-            "at": 215.12,
+            "at": 206.48,
             "q": 2,
             "id": "FILM-v005-VET-B03",
-            "end": 268.28
+            "end": 259.64
           }
         ]
       },
@@ -68,7 +68,7 @@
     "OND": [
       {
         "path": "Videos/Approved_v005/TAE_OND_v005_APPROVED_ASSEMBLY_SOURCE_COLOUR_720p.mp4",
-        "seconds": 341.56,
+        "seconds": 333.76,
         "chapters": [
           {
             "at": 32.8,
@@ -102,13 +102,13 @@
             "at": 252.68,
             "q": 2,
             "id": "FILM-v005-OND-B04",
-            "end": 331.52
+            "end": 323.72
           }
         ]
       },
       {
         "path": "Videos/One_Educator_v005/TAE_OND_ONE_EDUCATOR_v005_REVIEW_SOURCE_COLOUR_720p.mp4",
-        "seconds": 213.8,
+        "seconds": 206.0,
         "chapters": [
           {
             "at": 32.8,
@@ -130,7 +130,7 @@
             "at": 124.92,
             "q": 2,
             "id": "FILM-v005-OND-B04",
-            "end": 203.76
+            "end": 195.96
           }
         ]
       }
@@ -138,7 +138,7 @@
     "WSI": [
       {
         "path": "Videos/Approved_v005/TAE_WSI_v005_APPROVED_ASSEMBLY_SOURCE_COLOUR_720p.mp4",
-        "seconds": 405.88,
+        "seconds": 403.2,
         "chapters": [
           {
             "at": 32.8,
@@ -155,63 +155,63 @@
             "at": 85.08,
             "q": 1,
             "id": "FILM-v005-WSI-B02",
-            "end": 119.88
+            "end": 117.2
           },
           {
-            "at": 119.88,
+            "at": 117.2,
             "q": 2,
             "prompt": "Can you think of a time when understanding your learners' needs made a big difference to the success of a training session?"
           },
           {
-            "at": 127.88,
+            "at": 125.2,
             "q": 2,
             "id": "FILM-v005-WSI-B03",
-            "end": 198.88
+            "end": 196.2
           },
           {
-            "at": 198.88,
+            "at": 196.2,
             "q": 3,
             "prompt": "What's one thing you've learned about planning training that you wish you'd known when you first started?"
           },
           {
-            "at": 206.88,
+            "at": 204.2,
             "q": 3,
             "id": "FILM-v005-WSI-B04",
-            "end": 239.12
+            "end": 236.44
           },
           {
-            "at": 239.12,
+            "at": 236.44,
             "q": 3,
             "id": "FILM-v005-WSI-B05",
-            "end": 275.2
+            "end": 272.52
           },
           {
-            "at": 275.2,
+            "at": 272.52,
             "q": 4,
             "prompt": "What's one communication or coaching technique that's had the biggest impact on your effectiveness as a trainer?"
           },
           {
-            "at": 283.6,
+            "at": 280.92,
             "q": 4,
             "id": "FILM-v005-WSI-B06",
-            "end": 302.36
+            "end": 299.68
           },
           {
-            "at": 302.36,
+            "at": 299.68,
             "q": 4,
             "id": "FILM-v005-WSI-B07",
-            "end": 350.28
+            "end": 347.6
           },
           {
-            "at": 350.28,
+            "at": 347.6,
             "q": 5,
             "prompt": "What's one piece of learner feedback, or one reflection about your own practice, that genuinely helped you become a better trainer?"
           },
           {
-            "at": 358.8,
+            "at": 356.12,
             "q": 5,
             "id": "FILM-v005-WSI-B08",
-            "end": 395.84
+            "end": 393.16
           }
         ]
       },
@@ -280,7 +280,7 @@
     "ASS": [
       {
         "path": "Videos/Approved_v005/TAE_ASS_v005_APPROVED_ASSEMBLY_SOURCE_COLOUR_720p.mp4",
-        "seconds": 315.72,
+        "seconds": 306.84,
         "chapters": [
           {
             "at": 32.8,
@@ -302,47 +302,47 @@
             "at": 92.24,
             "q": 2,
             "id": "FILM-v005-ASS-B02",
-            "end": 119.52
+            "end": 110.64
           },
           {
-            "at": 119.52,
+            "at": 110.64,
             "q": 2,
             "id": "FILM-v005-ASS-B03",
-            "end": 165.08
+            "end": 156.2
           },
           {
-            "at": 165.08,
+            "at": 156.2,
             "q": 3,
             "prompt": "Can you think of a time when making an assessment decision was more challenging than you expected, and what helped you make the right call?"
           },
           {
-            "at": 174.08,
+            "at": 165.2,
             "q": 3,
             "id": "FILM-v005-ASS-B04",
-            "end": 203.04
+            "end": 194.16
           },
           {
-            "at": 203.04,
+            "at": 194.16,
             "q": 3,
             "id": "FILM-v005-ASS-B05",
-            "end": 244.92
+            "end": 236.04
           },
           {
-            "at": 244.92,
+            "at": 236.04,
             "q": 4,
             "prompt": "What's one thing you've learned from participating in assessment validation that has improved your assessment practice?"
           },
           {
-            "at": 252.92,
+            "at": 244.04,
             "q": 4,
             "id": "FILM-v005-ASS-B06",
-            "end": 305.68
+            "end": 296.8
           }
         ]
       },
       {
         "path": "Videos/One_Educator_v005/TAE_ASS_ONE_EDUCATOR_v005_REVIEW_SOURCE_COLOUR_720p.mp4",
-        "seconds": 228.28,
+        "seconds": 219.4,
         "chapters": [
           {
             "at": 32.8,
@@ -364,29 +364,29 @@
             "at": 92.24,
             "q": 2,
             "id": "FILM-v005-ASS-B02",
-            "end": 119.52
+            "end": 110.64
           },
           {
-            "at": 119.52,
+            "at": 110.64,
             "q": 3,
             "prompt": "Can you think of a time when making an assessment decision was more challenging than you expected, and what helped you make the right call?"
           },
           {
-            "at": 128.52,
+            "at": 119.64,
             "q": 3,
             "id": "FILM-v005-ASS-B04",
-            "end": 157.48
+            "end": 148.6
           },
           {
-            "at": 157.48,
+            "at": 148.6,
             "q": 4,
             "prompt": "What's one thing you've learned from participating in assessment validation that has improved your assessment practice?"
           },
           {
-            "at": 165.48,
+            "at": 156.6,
             "q": 4,
             "id": "FILM-v005-ASS-B06",
-            "end": 218.24
+            "end": 209.36
           }
         ]
       }
@@ -421,13 +421,13 @@
           {
             "at": 149.56,
             "q": 2,
-            "id": "FILM-v005-FSK-B03",
-            "end": 223.4
+            "id": "FILM-v005-FSK-B04",
+            "end": 209.56
           },
           {
-            "at": 223.4,
+            "at": 209.56,
             "q": 2,
-            "id": "FILM-v005-FSK-B04",
+            "id": "FILM-v005-FSK-B03",
             "end": 283.4
           }
         ]
@@ -464,7 +464,7 @@
     "FAC": [
       {
         "path": "Videos/Approved_v005/TAE_FAC_v005_APPROVED_ASSEMBLY_SOURCE_COLOUR_720p.mp4",
-        "seconds": 303.52,
+        "seconds": 297.72,
         "chapters": [
           {
             "at": 32.8,
@@ -503,18 +503,18 @@
             "at": 156.56,
             "q": 3,
             "id": "FILM-v005-FAC-B04",
-            "end": 251.12
+            "end": 245.32
           },
           {
-            "at": 251.12,
+            "at": 245.32,
             "q": 4,
             "prompt": "What's one thing you've learned about helping people learn in the workplace rather than a classroom?"
           },
           {
-            "at": 259.12,
+            "at": 253.32,
             "q": 4,
             "id": "FILM-v005-FAC-B05",
-            "end": 293.48
+            "end": 287.68
           }
         ]
       },
@@ -572,7 +572,7 @@
     "ONA": [
       {
         "path": "Videos/Approved_v005/TAE_ONA_v005_APPROVED_ASSEMBLY_SOURCE_COLOUR_720p.mp4",
-        "seconds": 313.48,
+        "seconds": 308.24,
         "chapters": [
           {
             "at": 32.8,
@@ -594,19 +594,19 @@
             "at": 118.56,
             "q": 2,
             "id": "FILM-v005-ONA-B02",
-            "end": 191.6
+            "end": 186.36
           },
           {
-            "at": 191.6,
+            "at": 186.36,
             "q": 2,
             "id": "FILM-v005-ONA-B03",
-            "end": 258.64
+            "end": 253.4
           },
           {
-            "at": 258.64,
+            "at": 253.4,
             "q": 2,
             "id": "FILM-v005-ONA-B04",
-            "end": 303.44
+            "end": 298.2
           }
         ]
       },
@@ -682,14 +682,14 @@
         },
         {
           "start": 284.12,
-          "end": 319.92
+          "end": 311.28
         }
       ],
       "starts": {
         "multi": 126.76
       },
       "source_in": 184.96,
-      "source_out": 319.92
+      "source_out": 311.28
     },
     {
       "id": "FILM-v005-VET-B03",
@@ -708,7 +708,7 @@
         }
       ],
       "starts": {
-        "multi": 215.12,
+        "multi": 206.48,
         "single": 126.76
       },
       "source_in": 368.36,
@@ -804,7 +804,7 @@
         },
         {
           "start": 251.04,
-          "end": 294.36
+          "end": 286.56
         }
       ],
       "starts": {
@@ -812,7 +812,7 @@
         "single": 124.92
       },
       "source_in": 179.68,
-      "source_out": 294.36
+      "source_out": 286.56
     },
     {
       "id": "FILM-v005-WSI-B01",
@@ -850,14 +850,14 @@
       "ranges": [
         {
           "start": 23.92,
-          "end": 58.72
+          "end": 56.04
         }
       ],
       "starts": {
         "multi": 85.08
       },
       "source_in": 23.92,
-      "source_out": 58.72
+      "source_out": 56.04
     },
     {
       "id": "FILM-v005-WSI-B03",
@@ -876,7 +876,7 @@
         }
       ],
       "starts": {
-        "multi": 127.88,
+        "multi": 125.2,
         "single": 93.08
       },
       "source_in": 197.72,
@@ -899,7 +899,7 @@
         }
       ],
       "starts": {
-        "multi": 206.88,
+        "multi": 204.2,
         "single": 172.08
       },
       "source_in": 219.44,
@@ -922,7 +922,7 @@
         }
       ],
       "starts": {
-        "multi": 239.12
+        "multi": 236.44
       },
       "source_in": 612.72,
       "source_out": 648.8
@@ -944,7 +944,7 @@
         }
       ],
       "starts": {
-        "multi": 283.6
+        "multi": 280.92
       },
       "source_in": 312.92,
       "source_out": 331.68
@@ -966,7 +966,7 @@
         }
       ],
       "starts": {
-        "multi": 302.36,
+        "multi": 299.68,
         "single": 212.72
       },
       "source_in": 120.4,
@@ -989,7 +989,7 @@
         }
       ],
       "starts": {
-        "multi": 358.8,
+        "multi": 356.12,
         "single": 269.16
       },
       "source_in": 353.0,
@@ -1031,7 +1031,7 @@
       "ranges": [
         {
           "start": 163.2,
-          "end": 190.48
+          "end": 181.6
         }
       ],
       "starts": {
@@ -1039,7 +1039,7 @@
         "single": 92.24
       },
       "source_in": 163.2,
-      "source_out": 190.48
+      "source_out": 181.6
     },
     {
       "id": "FILM-v005-ASS-B03",
@@ -1058,7 +1058,7 @@
         }
       ],
       "starts": {
-        "multi": 119.52
+        "multi": 110.64
       },
       "source_in": 199.44,
       "source_out": 245.0
@@ -1080,8 +1080,8 @@
         }
       ],
       "starts": {
-        "multi": 174.08,
-        "single": 128.52
+        "multi": 165.2,
+        "single": 119.64
       },
       "source_in": 212.72,
       "source_out": 241.68
@@ -1103,7 +1103,7 @@
         }
       ],
       "starts": {
-        "multi": 203.04
+        "multi": 194.16
       },
       "source_in": 268.12,
       "source_out": 310.0
@@ -1125,8 +1125,8 @@
         }
       ],
       "starts": {
-        "multi": 252.92,
-        "single": 165.48
+        "multi": 244.04,
+        "single": 156.6
       },
       "source_in": 454.16,
       "source_out": 506.92
@@ -1177,29 +1177,6 @@
       "source_out": 67.2
     },
     {
-      "id": "FILM-v005-FSK-B03",
-      "kind": "film",
-      "teacher": "Philip Pederson",
-      "course": "FSK",
-      "question": 2,
-      "source_id": "R6b989cebbe6d",
-      "current_selects": [
-        "FSK-B03"
-      ],
-      "ranges": [
-        {
-          "start": 332.48,
-          "end": 406.32
-        }
-      ],
-      "starts": {
-        "multi": 149.56,
-        "single": 98.08
-      },
-      "source_in": 332.48,
-      "source_out": 406.32
-    },
-    {
       "id": "FILM-v005-FSK-B04",
       "kind": "film",
       "teacher": "Ned Jobson",
@@ -1221,10 +1198,33 @@
         }
       ],
       "starts": {
-        "multi": 223.4
+        "multi": 149.56
       },
       "source_in": 469.76,
       "source_out": 562.4
+    },
+    {
+      "id": "FILM-v005-FSK-B03",
+      "kind": "film",
+      "teacher": "Philip Pederson",
+      "course": "FSK",
+      "question": 2,
+      "source_id": "R6b989cebbe6d",
+      "current_selects": [
+        "FSK-B03"
+      ],
+      "ranges": [
+        {
+          "start": 332.48,
+          "end": 406.32
+        }
+      ],
+      "starts": {
+        "multi": 209.56,
+        "single": 98.08
+      },
+      "source_in": 332.48,
+      "source_out": 406.32
     },
     {
       "id": "FILM-v005-FAC-B01",
@@ -1308,14 +1308,14 @@
       "ranges": [
         {
           "start": 228.48,
-          "end": 323.04
+          "end": 317.24
         }
       ],
       "starts": {
         "multi": 156.56
       },
       "source_in": 228.48,
-      "source_out": 323.04
+      "source_out": 317.24
     },
     {
       "id": "FILM-v005-FAC-B05",
@@ -1334,7 +1334,7 @@
         }
       ],
       "starts": {
-        "multi": 259.12,
+        "multi": 253.32,
         "single": 164.56
       },
       "source_in": 558.8,
@@ -1376,14 +1376,14 @@
       "ranges": [
         {
           "start": 133.52,
-          "end": 206.56
+          "end": 201.32
         }
       ],
       "starts": {
         "multi": 118.56
       },
       "source_in": 133.52,
-      "source_out": 206.56
+      "source_out": 201.32
     },
     {
       "id": "FILM-v005-ONA-B03",
@@ -1402,7 +1402,7 @@
         }
       ],
       "starts": {
-        "multi": 191.6
+        "multi": 186.36
       },
       "source_in": 475.32,
       "source_out": 542.36
@@ -1424,7 +1424,7 @@
         }
       ],
       "starts": {
-        "multi": 258.64,
+        "multi": 253.4,
         "single": 118.56
       },
       "source_in": 276.64,

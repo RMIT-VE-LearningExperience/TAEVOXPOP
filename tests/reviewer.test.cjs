@@ -49,15 +49,15 @@ async function main(){
   assert.equal(el('speaker').textContent,'Nat Bates');
   watch.click('#movie-toggle');assert.equal(movie.paused,false);
   watch.click('#movie-toggle');assert.equal(movie.paused,true);assert.equal(movie.currentTime,316);
-  watch.click('#replay-end');assert.equal(movie.currentTime,317.52);
+  watch.click('#replay-end');assert.ok(Math.abs(movie.currentTime-309.72)<0.001);
   watch.click('[data-vote="maybe"]');watch.click('#stamp');
   assert.ok(movie.paused);
   const record=watch.api.exportData().choices[0];
   assert.equal(record.answer_id,'FILM-v005-OND-B04');
-  assert.equal(record.source_ranges.length,3);assert.match(record.notes,/Multi 05:17/);
-  watch.click('[data-cut="1"]');assert.ok(Math.abs(movie.currentTime-189.76)<0.001);
+  assert.equal(record.source_ranges.length,3);assert.match(record.notes,/Multi 05:09/);
+  watch.click('[data-cut="1"]');assert.ok(Math.abs(movie.currentTime-181.96)<0.001);
   assert.equal(el('film-note').value,record.notes);
-  watch.click('#movie-toggle');el('stop-at-end').checked=true;movie.currentTime=203.81;movie.ontimeupdate();
+  watch.click('#movie-toggle');el('stop-at-end').checked=true;movie.currentTime=196.05;movie.ontimeupdate();
   assert.ok(movie.paused);assert.equal(el('speaker').textContent,'Nat Bates');
   watch.click('#summary-button');assert.match(el('decision-summary').textContent,/Nat Bates/);
   watch.click('[data-open-answer="FILM-v005-OND-B04"]');
@@ -67,6 +67,15 @@ async function main(){
   watch.click('.person');watch.click('#next-answer');assert.equal(el('speaker').textContent,'Adam David');
   watch.click('[data-cut="1"]');assert.equal(el('speaker').textContent,'Helen Rushby');
   watch.click('#browse');assert.ok(movie.paused);assert.ok(el('films').hidden);
+  const revised=setup(new Memory(),'#FSK');
+  const chapterNames=[...revised.document.querySelectorAll('.person span')].map(x=>x.textContent);
+  assert.deepEqual(chapterNames.slice(-2),['Ned Jobson','Philip Pederson']);
+  for(const code of ['OND','ASS']){
+    const cuts=watch.api.data.films.courses[code],id=code==='OND'?'FILM-v005-OND-B04':'FILM-v005-ASS-B02';
+    const [multi,single]=cuts.map(c=>c.chapters.find(x=>x.id===id));
+    const duration=code==='OND'?71.04:18.4;
+    for(const ch of [multi,single])assert.ok(Math.abs(ch.end-ch.at-duration)<.001);
+  }
   const app=setup();app.click('#browse');
   assert.equal(app.document.querySelectorAll('[data-course]').length,7);
   assert.equal(app.document.querySelectorAll('.answer').length,17);
